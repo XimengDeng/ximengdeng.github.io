@@ -10,6 +10,9 @@
   --col: min(100%, 1000px);    /* the charts' width */
   --wall: min(100%, 1304px);   /* the photo wall: 34 columns, 17 on each side of the middle line; at full width a photo is 94px */
   --map-col: min(100%, 1400px);   /* the map gets more: up to its full drawn size */
+  --section-gap: 4rem;         /* the room before the Map and Digestif sections */
+  --pop-shadow: 0 2px 14px rgba(0, 0, 0, 0.12);   /* the photo wall's card and the charts' tooltip */
+  --rule: #e6e4df;             /* the thin line between list items in the card and the tooltip */
 
   /* The type sizes. Every font-size on the site is one of these six (the dates and team names on
      the photo wall are the one exception: they scale with the wall). Change a size here and it changes everywhere. */
@@ -283,7 +286,7 @@ section[data-view="plates"] {
   justify-content: center;
   padding: 0.4em;
   background: #dcdad5;
-  color: #8d8a83;
+  color: #8d8c88;
   font-size: var(--t-small);
   text-align: center;
 }
@@ -292,9 +295,9 @@ section[data-view="plates"] {
   flex-direction: column;
   gap: 0.3em;
   background: none;
-  border: 1px dotted #a9a69f;
+  border: 1px dotted #aaa8a3;
 }
-.slot.none-found small { font-size: var(--t-small); font-style: italic; color: #a9a69f; }
+.slot.none-found small { font-size: var(--t-small); font-style: italic; color: #aaa8a3; }
 
 /* ---------- hover or click: the other half fades, the card shows beside the line ---------- */
 
@@ -332,13 +335,13 @@ section[data-view="plates"] {
   overflow: auto;
   padding: 1.1rem 1.3rem;
   background: #fff;
-  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.12);
+  box-shadow: var(--pop-shadow);
   font-size: var(--t-label);
   z-index: 1;
 }
 .cluster[data-active="left"]  .card { left: calc(var(--line) + 1.4%); }
 .cluster[data-active="right"] .card { right: calc(100% - var(--line) + 1.4%); }
-.card.pinned { box-shadow: 0 2px 14px rgba(0, 0, 0, 0.12), 0 0 0 1px #161616; }
+.card.pinned { box-shadow: var(--pop-shadow), 0 0 0 1px #161616; }
 
 .veil[hidden], .card[hidden] { display: none; }
 
@@ -346,7 +349,7 @@ section[data-view="plates"] {
 .card .dish { margin: 0.2rem 0 0.8rem; font-style: italic; color: #6f6d68; }
 .card .cuisine { margin: -0.4rem 0 0.8rem; color: #8d8c88; font-size: var(--t-small); }   /* a team we found no place for */
 .card ul { margin: 0; padding: 0; list-style: none; }
-.card li { padding: 0.35rem 0; border-top: 1px solid #e6e4df; }
+.card li { padding: 0.35rem 0; border-top: 1px solid var(--rule); }
 .card li span { display: block; color: #8d8c88; font-size: var(--t-small); }
 /* the place our photo is from: a pale band, and its "Our plate" button on a line of its own */
 .card li.ours { margin: 0 -0.5rem; padding: 0.45rem 0.5rem 0.55rem; background: #f4f2ed; }
@@ -390,7 +393,7 @@ section[data-view="plates"] {
    ====================================================================== */
 
 section[data-view="digestif"] {
-  margin-top: 4rem;
+  margin-top: var(--section-gap);
   padding: 1rem 0 4rem;
   line-height: 1.5;
 }
@@ -423,11 +426,10 @@ section[data-view="digestif"] {
 
 section[data-view="map"] {
   width: var(--map-col);       /* centered; the heading, text and map share its left edge */
-  margin: 4rem auto 0;         /* room after the charts; outside the section, so the nav still lands on the heading */
+  margin: var(--section-gap) auto 0;   /* room after the charts; outside the section, so the nav still lands on the heading */
   line-height: 1.4;
 }
 #map-section { padding: 1rem 0 2rem; }
-#map-section h2 { margin: 0; font-size: var(--t-display); font-weight: 500; letter-spacing: -0.01em; }
 #hexmap { margin: 0; overflow-x: auto; }   /* on a phone the map keeps its size and scrolls sideways */
 /* map.js draws the map at the size the flags need; here it is scaled to the column's width */
 #hexmap svg { display: block; width: 100%; height: auto; overflow: visible; }
@@ -448,7 +450,9 @@ section[data-view="charts"] {
 
 #charts-swarm, #charts-regroup { padding: 4rem 0 2rem; }
 #charts-swarm { padding-top: 1rem; }   /* the header already leaves room above it */
-section[data-view="charts"] h2 { margin: 0; font-size: var(--t-display); font-weight: 500; letter-spacing: -0.01em; }
+/* the section headings of Charts and Map */
+section[data-view="charts"] h2,
+#map-section h2 { margin: 0; font-size: var(--t-display); font-weight: 500; letter-spacing: -0.01em; }
 section[data-view="charts"] figure { margin: 0; }
 section[data-view="charts"] h2 + .legend { margin-top: 0.9rem; }   /* a chart with no lede: a little air under the title */
 section[data-view="charts"] figure svg { display: block; width: 100%; height: auto; overflow: visible; }
@@ -504,17 +508,17 @@ section[data-view="charts"] svg text { font-family: inherit; }   /* family only:
   max-width: 16rem;
   padding: 0.6rem 0.8rem;
   background: #fff;
-  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.14);
+  box-shadow: var(--pop-shadow);
   font-size: var(--t-label);
   line-height: 1.4;
   pointer-events: none;
 }
 .tip[hidden] { display: none; }
-.tip.pinned { pointer-events: auto; box-shadow: 0 2px 14px rgba(0, 0, 0, 0.14), 0 0 0 1px #161616; }   /* kept open: its text can be selected; outlined like .card.pinned */
+.tip.pinned { pointer-events: auto; box-shadow: var(--pop-shadow), 0 0 0 1px #161616; }   /* kept open: its text can be selected; outlined like .card.pinned */
 .tip b { display: block; font-size: var(--t-body); font-weight: 500; }
 .tip span { color: #8d8c88; }
 .tip ul { margin: 0.4rem 0 0; padding: 0; list-style: none; }
-.tip li { padding: 0.25rem 0; border-top: 1px solid #e6e4df; }
+.tip li { padding: 0.25rem 0; border-top: 1px solid var(--rule); }
 .tip li span { display: block; font-size: var(--t-small); }
 
 /* ======================================================================
