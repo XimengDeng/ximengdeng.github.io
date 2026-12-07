@@ -394,7 +394,7 @@ section[data-view="plates"] {
 
 section[data-view="digestif"] {
   margin-top: var(--section-gap);
-  padding: 1rem 0 4rem;
+  padding: 1rem 0 1.5rem;      /* little room under the last line: the body adds its own 1.25rem */
   line-height: 1.5;
 }
 .columns {
