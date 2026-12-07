@@ -1,0 +1,1524 @@
+{
+ "JPN": {
+  "name": "Japan",
+  "flag": "🇯🇵",
+  "dish": "Sushi, Ramen, Okonomiyaki",
+  "conf": "AFC",
+  "type": "fixed",
+  "regional": "",
+  "record": null,
+  "places": [
+   [
+    "Blue Ocean Izakaya",
+    "Fairfax, VA",
+    "VA",
+    "",
+    "",
+    false
+   ],
+   [
+    "Tachibana",
+    "McLean, VA",
+    "VA",
+    "",
+    "",
+    false
+   ],
+   [
+    "Menya Hosaki",
+    "Washington, DC (Petworth)",
+    "DC",
+    "",
+    "",
+    false
+   ],
+   [
+    "Sushi Nakazawa",
+    "Washington, DC (Downtown)",
+    "DC",
+    "brand",
+    "",
+    false
+   ],
+   [
+    "Hokkaido Ramen Santouka",
+    "Tysons, VA",
+    "VA",
+    "brand",
+    "",
+    false
+   ],
+   [
+    "Love, Makoto",
+    "Washington, DC (Judiciary Square)",
+    "DC",
+    "",
+    "",
+    false
+   ],
+   [
+    "Izakaya Seki",
+    "Washington, DC (U Street Corridor)",
+    "DC",
+    "",
+    "",
+    true
+   ]
+  ]
+ },
+ "IRN": {
+  "name": "Iran",
+  "flag": "🇮🇷",
+  "dish": "",
+  "conf": "AFC",
+  "type": "none",
+  "regional": "",
+  "record": [
+   3,
+   0
+  ],
+  "places": []
+ },
+ "UZB": {
+  "name": "Uzbekistan",
+  "flag": "🇺🇿",
+  "dish": "",
+  "conf": "AFC",
+  "type": "none",
+  "regional": "",
+  "record": [
+   0,
+   3
+  ],
+  "places": []
+ },
+ "JOR": {
+  "name": "Jordan",
+  "flag": "🇯🇴",
+  "dish": "",
+  "conf": "AFC",
+  "type": "none",
+  "regional": "",
+  "record": [
+   0,
+   3
+  ],
+  "places": []
+ },
+ "KOR": {
+  "name": "South Korea",
+  "flag": "🇰🇷",
+  "dish": "Bibimbap, Sundubu-jjigae, Kimchi",
+  "conf": "AFC",
+  "type": "fixed",
+  "regional": "",
+  "record": null,
+  "places": [
+   [
+    "Ingle Korean Steakhouse",
+    "Multiple locations · DC/VA",
+    "DC/VA",
+    "local",
+    "Tysons, VA",
+    false
+   ],
+   [
+    "Yechon",
+    "Annandale, VA",
+    "VA",
+    "",
+    "",
+    false
+   ],
+   [
+    "Yi’s Traditional Korean Beef Soup",
+    "Centreville, VA",
+    "VA",
+    "",
+    "",
+    false
+   ],
+   [
+    "New Tosokjib",
+    "Annandale, VA",
+    "VA",
+    "",
+    "",
+    false
+   ],
+   [
+    "Chosun Hwaro",
+    "Fairfax, VA",
+    "VA",
+    "",
+    "",
+    false
+   ],
+   [
+    "bb.q Chicken",
+    "Multiple locations · DC/MD/VA",
+    "DC/MD/VA",
+    "brand",
+    "Arlington, VA",
+    false
+   ],
+   [
+    "Hangang Korean Cuisine",
+    "Annandale, VA",
+    "VA",
+    "",
+    "",
+    true
+   ]
+  ]
+ },
+ "AUS": {
+  "name": "Australia",
+  "flag": "🇦🇺",
+  "dish": "Aussie meat pie, Kangaroo stew",
+  "conf": "AFC",
+  "type": "fixed",
+  "regional": "",
+  "record": null,
+  "places": [
+   [
+    "Outback Steakhouse",
+    "Multiple locations · MD/VA",
+    "MD/VA",
+    "brand",
+    "Arlington, VA",
+    false
+   ],
+   [
+    "Bluestone Lane",
+    "Multiple locations · DC/VA",
+    "DC/VA",
+    "brand",
+    "Washington, DC (West End)",
+    true
+   ]
+  ]
+ },
+ "QAT": {
+  "name": "Qatar",
+  "flag": "🇶🇦",
+  "dish": "",
+  "conf": "AFC",
+  "type": "none",
+  "regional": "",
+  "record": [
+   1,
+   2
+  ],
+  "places": []
+ },
+ "KSA": {
+  "name": "Saudi Arabia",
+  "flag": "🇸🇦",
+  "dish": "",
+  "conf": "AFC",
+  "type": "none",
+  "regional": "",
+  "record": [
+   2,
+   1
+  ],
+  "places": []
+ },
+ "IRQ": {
+  "name": "Iraq",
+  "flag": "🇮🇶",
+  "dish": "",
+  "conf": "AFC",
+  "type": "none",
+  "regional": "",
+  "record": [
+   0,
+   3
+  ],
+  "places": []
+ },
+ "MAR": {
+  "name": "Morocco",
+  "flag": "🇲🇦",
+  "dish": "Tagine, Pastilla",
+  "conf": "CAF",
+  "type": "fixed",
+  "regional": "",
+  "record": null,
+  "places": [
+   [
+    "Marrakesh",
+    "Washington, DC (Downtown)",
+    "DC",
+    "",
+    "",
+    false
+   ],
+   [
+    "Soussi",
+    "Washington, DC (Adams Morgan)",
+    "DC",
+    "",
+    "",
+    false
+   ],
+   [
+    "Halal Moroccan Food Truck",
+    "Falls Church, VA",
+    "VA",
+    "",
+    "",
+    false
+   ],
+   [
+    "Fettoosh",
+    "Arlington, VA",
+    "VA",
+    "",
+    "",
+    true
+   ]
+  ]
+ },
+ "TUN": {
+  "name": "Tunisia",
+  "flag": "🇹🇳",
+  "dish": "",
+  "conf": "CAF",
+  "type": "none",
+  "regional": "",
+  "record": [
+   0,
+   3
+  ],
+  "places": []
+ },
+ "EGY": {
+  "name": "Egypt",
+  "flag": "🇪🇬",
+  "dish": "Koshary, Molokhiya",
+  "conf": "CAF",
+  "type": "fixed",
+  "regional": "",
+  "record": null,
+  "places": [
+   [
+    "Fava Pot",
+    "Multiple locations · DC/VA",
+    "DC/VA",
+    "local",
+    "Falls Church, VA",
+    false
+   ],
+   [
+    "King of Koshary",
+    "Arlington, VA",
+    "VA",
+    "",
+    "",
+    true
+   ]
+  ]
+ },
+ "ALG": {
+  "name": "Algeria",
+  "flag": "🇩🇿",
+  "dish": "Mahjouba, Kalb el-louz",
+  "conf": "CAF",
+  "type": "fixed",
+  "regional": "",
+  "record": null,
+  "places": [
+   [
+    "Serine’s Algerian Cuisine USA",
+    "Alexandria, VA",
+    "VA",
+    "",
+    "",
+    true
+   ]
+  ]
+ },
+ "GHA": {
+  "name": "Ghana",
+  "flag": "🇬🇭",
+  "dish": "Fufu, Banku with grilled tilapia",
+  "conf": "CAF",
+  "type": "fixed",
+  "regional": "",
+  "record": null,
+  "places": [
+   [
+    "Calabash African Cuisine & Bar",
+    "Alexandria, VA",
+    "VA",
+    "",
+    "",
+    false
+   ],
+   [
+    "Cape Coast Cuisine",
+    "Beltsville, MD",
+    "MD",
+    "",
+    "",
+    false
+   ],
+   [
+    "Monikay’s Kitchen",
+    "Laurel, MD",
+    "MD",
+    "",
+    "",
+    false
+   ],
+   [
+    "The Hunger Tamer",
+    "Laurel, MD",
+    "MD",
+    "",
+    "",
+    false
+   ],
+   [
+    "Aburi Gardens",
+    "Woodbridge, VA",
+    "VA",
+    "",
+    "",
+    false
+   ],
+   [
+    "Elmina",
+    "Washington, DC (U Street Corridor)",
+    "DC",
+    "",
+    "",
+    false
+   ],
+   [
+    "Rahama African Restaurant",
+    "Multiple locations · MD/VA",
+    "MD/VA",
+    "local",
+    "Woodbridge, VA",
+    true
+   ]
+  ]
+ },
+ "CPV": {
+  "name": "Cape Verde",
+  "flag": "🇨🇻",
+  "dish": "",
+  "conf": "CAF",
+  "type": "none",
+  "regional": "",
+  "record": [
+   3,
+   1
+  ],
+  "places": []
+ },
+ "SEN": {
+  "name": "Senegal",
+  "flag": "🇸🇳",
+  "dish": "Thiéboudienne, Dibi",
+  "conf": "CAF",
+  "type": "fixed",
+  "regional": "",
+  "record": null,
+  "places": [
+   [
+    "Chez Dior",
+    "Hyattsville, MD",
+    "MD",
+    "",
+    "",
+    false
+   ],
+   [
+    "Koité Grill",
+    "Multiple locations · MD",
+    "MD",
+    "local",
+    "Silver Spring, MD",
+    true
+   ]
+  ]
+ },
+ "RSA": {
+  "name": "South Africa",
+  "flag": "🇿🇦",
+  "dish": "Bobotie, Chakalaka",
+  "conf": "CAF",
+  "type": "fixed",
+  "regional": "",
+  "record": null,
+  "places": [
+   [
+    "Nando’s",
+    "Multiple locations · DC/MD/VA",
+    "DC/MD/VA",
+    "brand",
+    "Washington, DC (Dupont Circle)",
+    true
+   ]
+  ]
+ },
+ "CIV": {
+  "name": "Ivory Coast",
+  "flag": "🇨🇮",
+  "dish": "Attiéké, Alloco",
+  "conf": "CAF",
+  "type": "fixed",
+  "regional": "",
+  "record": null,
+  "places": [
+   [
+    "Spicy Water African Grill",
+    "Washington, DC (U Street Corridor)",
+    "DC",
+    "",
+    "",
+    true
+   ]
+  ]
+ },
+ "COD": {
+  "name": "DR Congo",
+  "flag": "🇨🇩",
+  "dish": "Moambe chicken, Saka-saka (cassava leaves)",
+  "conf": "CAF",
+  "type": "fixed",
+  "regional": "",
+  "record": null,
+  "places": [
+   [
+    "World Bank cafeteria",
+    "Washington, DC (Foggy Bottom)",
+    "DC",
+    "",
+    "",
+    true
+   ]
+  ]
+ },
+ "CAN": {
+  "name": "Canada",
+  "flag": "🇨🇦",
+  "dish": "Poutine, Maple pouding chômeur",
+  "conf": "CONCACAF",
+  "type": "roaming_truck",
+  "regional": "",
+  "record": null,
+  "places": [
+   [
+    "Popup Poutine",
+    "Roaming · based in Rockville, MD",
+    "MD",
+    "",
+    "",
+    true
+   ]
+  ]
+ },
+ "MEX": {
+  "name": "Mexico",
+  "flag": "🇲🇽",
+  "dish": "Mole poblano, Taco, Esquites",
+  "conf": "CONCACAF",
+  "type": "fixed",
+  "regional": "",
+  "record": null,
+  "places": [
+   [
+    "Uncle Julio’s",
+    "Multiple locations · MD/VA",
+    "MD/VA",
+    "brand",
+    "Arlington, VA",
+    false
+   ],
+   [
+    "Tortas y Tacos La Chiquita",
+    "Multiple locations · VA",
+    "VA",
+    "local",
+    "Arlington, VA",
+    false
+   ],
+   [
+    "MXDC Cocina Mexicana",
+    "Washington, DC (Downtown)",
+    "DC",
+    "",
+    "",
+    false
+   ],
+   [
+    "El Rey",
+    "Multiple locations · DC/VA",
+    "DC/VA",
+    "local",
+    "Washington, DC (U Street Corridor)",
+    false
+   ],
+   [
+    "Dos Toros Taqueria",
+    "Multiple locations · DC",
+    "DC",
+    "brand",
+    "Washington, DC (Dupont Circle)",
+    false
+   ],
+   [
+    "Mi Vida",
+    "Multiple locations · DC",
+    "DC",
+    "local",
+    "Washington, DC (Penn Quarter)",
+    false
+   ],
+   [
+    "Oyamel",
+    "Washington, DC (Penn Quarter)",
+    "DC",
+    "",
+    "",
+    true
+   ]
+  ]
+ },
+ "USA": {
+  "name": "United States",
+  "flag": "🇺🇸",
+  "dish": "Burger, Barbecue",
+  "conf": "CONCACAF",
+  "type": "fixed",
+  "regional": "",
+  "record": null,
+  "places": [
+   [
+    "Cantler’s Riverside Inn",
+    "Annapolis, MD",
+    "MD",
+    "",
+    "",
+    false
+   ],
+   [
+    "Old Ebbitt Grill",
+    "Washington, DC (Downtown)",
+    "DC",
+    "",
+    "",
+    false
+   ],
+   [
+    "2Fifty Texas BBQ",
+    "Multiple locations · DC/MD",
+    "DC/MD",
+    "local",
+    "Riverdale, MD",
+    false
+   ],
+   [
+    "Florida Avenue Grill",
+    "Washington, DC (U Street Corridor)",
+    "DC",
+    "",
+    "",
+    false
+   ],
+   [
+    "Ben’s Chili Bowl",
+    "Multiple locations · DC/VA",
+    "DC/VA",
+    "local",
+    "Washington, DC (U Street Corridor)",
+    false
+   ],
+   [
+    "Restaurant Foraged at Patowmack Farm",
+    "Lovettsville, VA",
+    "VA",
+    "",
+    "",
+    false
+   ],
+   [
+    "Spelunker’s Frozen Custard & Cavern Burgers",
+    "Front Royal, VA",
+    "VA",
+    "",
+    "",
+    true
+   ]
+  ]
+ },
+ "PAN": {
+  "name": "Panama",
+  "flag": "🇵🇦",
+  "dish": "",
+  "conf": "CONCACAF",
+  "type": "none",
+  "regional": "",
+  "record": [
+   0,
+   3
+  ],
+  "places": []
+ },
+ "CUW": {
+  "name": "Curaçao",
+  "flag": "🇨🇼",
+  "dish": "",
+  "conf": "CONCACAF",
+  "type": "none",
+  "regional": "",
+  "record": [
+   1,
+   2
+  ],
+  "places": []
+ },
+ "HAI": {
+  "name": "Haiti",
+  "flag": "🇭🇹",
+  "dish": "",
+  "conf": "CONCACAF",
+  "type": "none",
+  "regional": "",
+  "record": [
+   0,
+   3
+  ],
+  "places": []
+ },
+ "ARG": {
+  "name": "Argentina",
+  "flag": "🇦🇷",
+  "dish": "Asado, Chimichurri",
+  "conf": "CONMEBOL",
+  "type": "fixed",
+  "regional": "",
+  "record": null,
+  "places": [
+   [
+    "Victor’s Grill Churrasqueria",
+    "Falls Church, VA",
+    "VA",
+    "",
+    "",
+    false
+   ],
+   [
+    "La Estancia Churrasqueria",
+    "Falls Church, VA",
+    "VA",
+    "",
+    "",
+    false
+   ],
+   [
+    "Brasero Atlántico / Florería Atlántico",
+    "Washington, DC (Georgetown)",
+    "DC",
+    "brand",
+    "",
+    false
+   ],
+   [
+    "Tango Pastry",
+    "Washington, DC (H Street Corridor)",
+    "DC",
+    "",
+    "",
+    false
+   ],
+   [
+    "El Patio",
+    "Multiple locations · MD",
+    "MD",
+    "local",
+    "Rockville, MD",
+    true
+   ]
+  ]
+ },
+ "BRA": {
+  "name": "Brazil",
+  "flag": "🇧🇷",
+  "dish": "Feijoada, Churrasco",
+  "conf": "CONMEBOL",
+  "type": "fixed",
+  "regional": "",
+  "record": null,
+  "places": [
+   [
+    "Fogo de Chão",
+    "Multiple locations · DC/MD/VA",
+    "DC/MD/VA",
+    "brand",
+    "Washington, DC (Downtown)",
+    false
+   ],
+   [
+    "The Grill From Ipanema",
+    "Washington, DC (Adams Morgan)",
+    "DC",
+    "",
+    "",
+    false
+   ],
+   [
+    "Cana",
+    "Washington, DC (Adams Morgan)",
+    "DC",
+    "",
+    "",
+    false
+   ],
+   [
+    "Chima Steakhouse",
+    "Tysons, VA",
+    "VA",
+    "brand",
+    "",
+    false
+   ],
+   [
+    "Brazilian Place",
+    "Silver Spring, MD",
+    "MD",
+    "",
+    "",
+    false
+   ],
+   [
+    "Cantinho Caipira Brazilian Coffee",
+    "Silver Spring, MD",
+    "MD",
+    "",
+    "",
+    false
+   ],
+   [
+    "Terra Gaucha",
+    "Rockville, MD",
+    "MD",
+    "brand",
+    "",
+    false
+   ]
+  ]
+ },
+ "ECU": {
+  "name": "Ecuador",
+  "flag": "🇪🇨",
+  "dish": "Encebollado, Bolón de verde",
+  "conf": "CONMEBOL",
+  "type": "fixed",
+  "regional": "",
+  "record": null,
+  "places": [
+   [
+    "Las Delicias del Gato",
+    "Washington, DC (H Street Corridor)",
+    "DC",
+    "",
+    "",
+    true
+   ]
+  ]
+ },
+ "PAR": {
+  "name": "Paraguay",
+  "flag": "🇵🇾",
+  "dish": "Sopa paraguaya, Vori Vori",
+  "conf": "CONMEBOL",
+  "type": "roaming_truck",
+  "regional": "",
+  "record": null,
+  "places": [
+   [
+    "Tasty Empanadas",
+    "Roaming · based in Columbia, MD",
+    "MD",
+    "",
+    "",
+    false
+   ]
+  ]
+ },
+ "URU": {
+  "name": "Uruguay",
+  "flag": "🇺🇾",
+  "dish": "",
+  "conf": "CONMEBOL",
+  "type": "none",
+  "regional": "",
+  "record": [
+   2,
+   1
+  ],
+  "places": []
+ },
+ "COL": {
+  "name": "Colombia",
+  "flag": "🇨🇴",
+  "dish": "Bandeja paisa, Arepa",
+  "conf": "CONMEBOL",
+  "type": "fixed",
+  "regional": "",
+  "record": null,
+  "places": [
+   [
+    "Aroma Café",
+    "Multiple locations · DC/VA",
+    "DC/VA",
+    "local",
+    "Springfield, VA",
+    false
+   ],
+   [
+    "Arepas Pues",
+    "Silver Spring, MD",
+    "MD",
+    "",
+    "",
+    false
+   ],
+   [
+    "La Fonda Paisa",
+    "Silver Spring, MD",
+    "MD",
+    "",
+    "",
+    false
+   ],
+   [
+    "Elcielo",
+    "Washington, DC (NoMa)",
+    "DC",
+    "brand",
+    "",
+    false
+   ],
+   [
+    "Colombian’s Place",
+    "Leesburg, VA",
+    "VA",
+    "",
+    "",
+    false
+   ],
+   [
+    "Song & Sazón",
+    "Silver Spring, MD",
+    "MD",
+    "",
+    "",
+    true
+   ]
+  ]
+ },
+ "NZL": {
+  "name": "New Zealand",
+  "flag": "🇳🇿",
+  "dish": "",
+  "conf": "OFC",
+  "type": "none",
+  "regional": "",
+  "record": [
+   1,
+   2
+  ],
+  "places": []
+ },
+ "ENG": {
+  "name": "England",
+  "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+  "dish": "Fish and chips, Shepherd’s pie, English breakfast",
+  "conf": "UEFA",
+  "type": "fixed",
+  "regional": "",
+  "record": null,
+  "places": [
+   [
+    "The Queen Vic",
+    "Washington, DC (H Street Corridor)",
+    "DC",
+    "",
+    "",
+    false
+   ],
+   [
+    "Elephant & Castle",
+    "Washington, DC (Penn Quarter)",
+    "DC",
+    "brand",
+    "",
+    false
+   ],
+   [
+    "Duke’s Grocery",
+    "Multiple locations · DC",
+    "DC",
+    "local",
+    "Washington, DC (Dupont Circle)",
+    false
+   ],
+   [
+    "Gordon Ramsay Fish & Chips",
+    "Washington, DC (Southwest)",
+    "DC",
+    "brand",
+    "",
+    false
+   ],
+   [
+    "The Pure Pasty Co.",
+    "Vienna, VA",
+    "VA",
+    "",
+    "",
+    false
+   ],
+   [
+    "Gordon Ramsay Hell’s Kitchen",
+    "Washington, DC (Southwest)",
+    "DC",
+    "brand",
+    "",
+    false
+   ],
+   [
+    "Hawk & Griffin",
+    "Vienna, VA",
+    "VA",
+    "",
+    "",
+    true
+   ]
+  ]
+ },
+ "FRA": {
+  "name": "France",
+  "flag": "🇫🇷",
+  "dish": "Ratatouille, Escargots, Duck confit",
+  "conf": "UEFA",
+  "type": "fixed",
+  "regional": "",
+  "record": null,
+  "places": [
+   [
+    "Bistrot Lepic",
+    "Washington, DC (Georgetown)",
+    "DC",
+    "",
+    "",
+    false
+   ],
+   [
+    "Bistrot du Coin",
+    "Washington, DC (Dupont Circle)",
+    "DC",
+    "",
+    "",
+    false
+   ],
+   [
+    "Le Diplomate",
+    "Washington, DC (Logan Circle)",
+    "DC",
+    "",
+    "",
+    false
+   ],
+   [
+    "Chez Billy Sud",
+    "Washington, DC (Georgetown)",
+    "DC",
+    "",
+    "",
+    false
+   ],
+   [
+    "La Chaumière",
+    "Washington, DC (Georgetown)",
+    "DC",
+    "",
+    "",
+    false
+   ],
+   [
+    "Un Je Ne Sais Quoi",
+    "Washington, DC (Dupont Circle)",
+    "DC",
+    "",
+    "",
+    false
+   ],
+   [
+    "La Grande Boucherie",
+    "Washington, DC (Downtown)",
+    "DC",
+    "brand",
+    "",
+    false
+   ]
+  ]
+ },
+ "CRO": {
+  "name": "Croatia",
+  "flag": "🇭🇷",
+  "dish": "Peka, Zagorski mlinci",
+  "conf": "UEFA",
+  "type": "none_found",
+  "regional": "Mediterranean / Adriatic",
+  "record": null,
+  "places": []
+ },
+ "POR": {
+  "name": "Portugal",
+  "flag": "🇵🇹",
+  "dish": "Bacalhau, Pastel de nata",
+  "conf": "UEFA",
+  "type": "fixed",
+  "regional": "",
+  "record": null,
+  "places": [
+   [
+    "Nova Europa",
+    "Silver Spring, MD",
+    "MD",
+    "",
+    "",
+    false
+   ],
+   [
+    "Tavira",
+    "Chevy Chase, MD",
+    "MD",
+    "",
+    "",
+    true
+   ]
+  ]
+ },
+ "NOR": {
+  "name": "Norway",
+  "flag": "🇳🇴",
+  "dish": "Fårikål, Skillingsbolle, Gløgg",
+  "conf": "UEFA",
+  "type": "fixed",
+  "regional": "",
+  "record": null,
+  "places": [
+   [
+    "Annual Norwegian Tree Lighting Ceremony",
+    "Washington, DC (NoMa)",
+    "DC",
+    "",
+    "",
+    true
+   ]
+  ]
+ },
+ "GER": {
+  "name": "Germany",
+  "flag": "🇩🇪",
+  "dish": "Bratwurst, Schweinshaxe, Black Forest cake",
+  "conf": "UEFA",
+  "type": "fixed",
+  "regional": "",
+  "record": null,
+  "places": [
+   [
+    "German Gourmet",
+    "Falls Church, VA",
+    "VA",
+    "",
+    "",
+    false
+   ],
+   [
+    "Old House Cosmopolitan",
+    "Alexandria, VA",
+    "VA",
+    "",
+    "",
+    false
+   ],
+   [
+    "Old Europe",
+    "Washington, DC (Glover Park)",
+    "DC",
+    "",
+    "",
+    false
+   ],
+   [
+    "Schmankerl Stube",
+    "Hagerstown, MD",
+    "MD",
+    "",
+    "",
+    false
+   ],
+   [
+    "Heidelberg Pastry Shoppe",
+    "Arlington, VA",
+    "VA",
+    "",
+    "",
+    false
+   ],
+   [
+    "Sauf Haus Bier Hall",
+    "Washington, DC (Dupont Circle)",
+    "DC",
+    "",
+    "",
+    false
+   ],
+   [
+    "Prost",
+    "Washington, DC (Mount Vernon Square)",
+    "DC",
+    "",
+    "",
+    true
+   ]
+  ]
+ },
+ "NED": {
+  "name": "Netherlands",
+  "flag": "🇳🇱",
+  "dish": "Stamppot, Stroopwafel, Hollandse Nieuwe",
+  "conf": "UEFA",
+  "type": "fixed",
+  "regional": "",
+  "record": null,
+  "places": [
+   [
+    "Dutch Darlings Stroopwafels & Sweets",
+    "Washington, DC (Georgetown)",
+    "DC",
+    "",
+    "",
+    false
+   ]
+  ]
+ },
+ "SUI": {
+  "name": "Switzerland",
+  "flag": "🇨🇭",
+  "dish": "Fondue",
+  "conf": "UEFA",
+  "type": "fixed",
+  "regional": "",
+  "record": null,
+  "places": [
+   [
+    "Stable",
+    "Washington, DC (H Street Corridor)",
+    "DC",
+    "",
+    "",
+    false
+   ],
+   [
+    "The Melting Pot",
+    "Multiple locations · MD/VA",
+    "MD/VA",
+    "brand",
+    "Gaithersburg, MD",
+    false
+   ]
+  ]
+ },
+ "SCO": {
+  "name": "Scotland",
+  "flag": "🏴󠁧󠁢󠁳󠁣󠁴󠁿",
+  "dish": "Haggis, Scotch whisky",
+  "conf": "UEFA",
+  "type": "fixed",
+  "regional": "",
+  "record": null,
+  "places": [
+   [
+    "The MacMillan Whisky Room",
+    "Fairfax, VA",
+    "VA",
+    "",
+    "",
+    false
+   ]
+  ]
+ },
+ "ESP": {
+  "name": "Spain",
+  "flag": "🇪🇸",
+  "dish": "Paella, Tortilla española, Jamón ibérico",
+  "conf": "UEFA",
+  "type": "fixed",
+  "regional": "",
+  "record": null,
+  "places": [
+   [
+    "Jaleo",
+    "Washington, DC (Penn Quarter)",
+    "DC",
+    "dmv_brand",
+    "",
+    false
+   ],
+   [
+    "Casa Teresa",
+    "Washington, DC (Downtown)",
+    "DC",
+    "",
+    "",
+    false
+   ],
+   [
+    "SER",
+    "Arlington, VA",
+    "VA",
+    "",
+    "",
+    false
+   ],
+   [
+    "Taberna del Alabardero",
+    "Washington, DC (Downtown)",
+    "DC",
+    "",
+    "",
+    false
+   ],
+   [
+    "Barcelona Wine Bar",
+    "Multiple locations · DC/VA",
+    "DC/VA",
+    "brand",
+    "Washington, DC (Logan Circle)",
+    false
+   ],
+   [
+    "Xiquet",
+    "Washington, DC (Glover Park)",
+    "DC",
+    "",
+    "",
+    false
+   ],
+   [
+    "Boqueria",
+    "Multiple locations · DC",
+    "DC",
+    "brand",
+    "Washington, DC (Dupont Circle)",
+    true
+   ]
+  ]
+ },
+ "AUT": {
+  "name": "Austria",
+  "flag": "🇦🇹",
+  "dish": "Wiener Schnitzel, Apfelstrudel",
+  "conf": "UEFA",
+  "type": "fixed",
+  "regional": "",
+  "record": null,
+  "places": [
+   [
+    "Wolfgang Puck",
+    "Multiple locations · DC/VA",
+    "DC/VA",
+    "brand",
+    "Washington, DC (Georgetown)",
+    false
+   ],
+   [
+    "Little Austria",
+    "Multiple farmers markets · DC/MD/VA",
+    "DC/MD/VA",
+    "local",
+    "Sterling, VA",
+    true
+   ]
+  ]
+ },
+ "BEL": {
+  "name": "Belgium",
+  "flag": "🇧🇪",
+  "dish": "Moules-frites, Carbonnade flamande",
+  "conf": "UEFA",
+  "type": "fixed",
+  "regional": "",
+  "record": null,
+  "places": [
+   [
+    "Et Voila!",
+    "Washington, DC (The Palisades)",
+    "DC",
+    "",
+    "",
+    false
+   ],
+   [
+    "Mannequin Pis",
+    "Olney, MD",
+    "MD",
+    "",
+    "",
+    false
+   ],
+   [
+    "Belga Café",
+    "Washington, DC (Capitol Hill)",
+    "DC",
+    "",
+    "",
+    false
+   ],
+   [
+    "Granville Moore’s",
+    "Washington, DC (H Street Corridor)",
+    "DC",
+    "",
+    "",
+    false
+   ],
+   [
+    "The Sovereign",
+    "Washington, DC (Georgetown)",
+    "DC",
+    "",
+    "",
+    false
+   ],
+   [
+    "Mussel Bar & Grille",
+    "Bethesda, MD",
+    "MD",
+    "",
+    "",
+    false
+   ]
+  ]
+ },
+ "BIH": {
+  "name": "Bosnia and Herzegovina",
+  "flag": "🇧🇦",
+  "dish": "Ćevapi",
+  "conf": "UEFA",
+  "type": "none_found",
+  "regional": "Ottoman Balkan",
+  "record": null,
+  "places": []
+ },
+ "SWE": {
+  "name": "Sweden",
+  "flag": "🇸🇪",
+  "dish": "Köttbullar, Kanelbullar",
+  "conf": "UEFA",
+  "type": "fixed",
+  "regional": "",
+  "record": null,
+  "places": [
+   [
+    "IKEA",
+    "Multiple locations · MD/VA",
+    "MD/VA",
+    "brand",
+    "College Park, MD",
+    true
+   ]
+  ]
+ },
+ "TUR": {
+  "name": "Türkiye",
+  "flag": "🇹🇷",
+  "dish": "İskender kebap, Ayran, Baklava",
+  "conf": "UEFA",
+  "type": "fixed",
+  "regional": "",
+  "record": null,
+  "places": [
+   [
+    "Ottoman Taverna",
+    "Washington, DC (Mount Vernon Square)",
+    "DC",
+    "",
+    "",
+    false
+   ],
+   [
+    "Zaytinya",
+    "Washington, DC (Penn Quarter)",
+    "DC",
+    "dmv_brand",
+    "",
+    false
+   ],
+   [
+    "Istanbul Grill",
+    "Arlington, VA",
+    "VA",
+    "",
+    "",
+    false
+   ],
+   [
+    "Borek G",
+    "Falls Church, VA",
+    "VA",
+    "",
+    "",
+    false
+   ],
+   [
+    "East West Cafe",
+    "Multiple locations · VA",
+    "VA",
+    "local",
+    "Arlington, VA",
+    false
+   ],
+   [
+    "Ballstonian Urban Patisserie",
+    "Arlington, VA",
+    "VA",
+    "",
+    "",
+    false
+   ],
+   [
+    "Istanbul Kitchen",
+    "Multiple locations · VA",
+    "VA",
+    "local",
+    "Falls Church, VA",
+    true
+   ]
+  ]
+ },
+ "CZE": {
+  "name": "Czechia",
+  "flag": "🇨🇿",
+  "dish": "",
+  "conf": "UEFA",
+  "type": "none",
+  "regional": "",
+  "record": [
+   1,
+   2
+  ],
+  "places": []
+ }
+}

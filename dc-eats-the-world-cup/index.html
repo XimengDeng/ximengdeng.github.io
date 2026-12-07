@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DC Eats the World Cup</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- one long page; the nav jumps to each section and marks the one you are reading (views.js) -->
+  <header>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#plates">Plates</a>
+      <a href="#charts">Charts</a>
+      <a href="#map">Map</a>
+      <a href="#digestif">Digestif</a>
+    </nav>
+  </header>
+  <!-- shown when the data can't load (views.js); a page opened straight from the folder
+       (file://) can't run its modules at all, so the small script below shows it then -->
+  <p class="load-error" hidden>The data didn't load. If you opened index.html straight from the folder,
+    open it through a local server instead (for example VS Code's Live Server).</p>
+  <script>
+    if (location.protocol === "file:") document.querySelector(".load-error").hidden = false;
+  </script>
+
+  <main>
+
+  <!-- Home and Plates share the title line: it sits in the header row while you are in them and
+       scrolls away with the bottom of Plates, so Charts and Map don't have it (style.css, .intro) -->
+  <div class="intro">
+  <h1>DC people watching all the other world cup host cities have all the fun 🥲</h1>
+
+  <!-- ===== home: what this is, set like an artist statement ===== -->
+  <section id="home" data-view="home">
+    <!-- the name and dates on the left, as large as the statement and level with its first line -->
+    <article class="statement">
+      <p class="byline">
+        <span class="who">
+          <span class="credit above">Made by</span>
+          <span class="name">Ximeng Deng</span>
+          <span class="credit">and Claude</span>
+        </span>
+        <span class="when"><time datetime="2026-06">June 2026</time> –<br><time datetime="2027-05">May 2027</time></span>
+      </p>
+      <div class="text">
+      <p>The 2026 World Cup was played in 11 US cities (plus five in Canada and Mexico), but not in Washington, DC. So we joined in by eating.</p>
+      <div class="lines">
+        <p><span class="muted">48 teams played, and 34 of them won at least one game.</span> For each of those 34 teams, we looked for restaurants in the DC metropolitan area dedicated to the food from where it plays for.</p>
+        <p>We tried to list every place we could find. If we couldn't find a single one, we say none found. If there were too many, we listed seven at most, <span class="muted">picking ones we've been to or would recommend.</span> That's 121 places in total. A restaurant chain counts as one.</p>
+        <p>For this project, we ate at one place for each team, <span class="muted">mostly places we hadn't tried before.</span></p>
+      </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ===== the photo wall ===== -->
+  <section id="plates" data-view="plates">
+
+    <!-- In the order we ate them. Each tile: a photo 3 columns wide (landscape 4:3 or portrait 4:5), the date in the column right of it,
+         and the team's name in the column left of it (added by plates.js).
+         Seven tiles a row: four on the left of the middle line (between columns 17 and 18) and three on the right,
+         then the other way round on the next row, which is also shifted two columns, like bricks.
+         The teams still to come, and the two with no place, come after; the last row has three a side.
+         Tile and date positions are defined in style.css, under photo cluster: positions.
+         left / right: which side of the middle line it sits on   data-code: the country code in the CSV -->
+    <div class="cluster">
+    <img class="portrait left" data-code="CIV" src="images/thumbs/civ.jpg" alt="Dishes from Spicy Water African Grill" width="640" height="800">
+    <time class="left" datetime="2026-06-17">06/17/26</time>
+    <img class="portrait left" data-code="AUT" src="images/thumbs/aut.jpg" alt="Dishes from Little Austria" width="640" height="800">
+    <time class="left" datetime="2026-06-21">06/21/26</time>
+    <img class="portrait left" data-code="ENG" src="images/thumbs/eng.jpg" alt="Dishes from Hawk &amp; Griffin" width="640" height="800">
+    <time class="left" datetime="2026-06-21">06/21/26</time>
+    <img class="portrait left" data-code="COL" src="images/thumbs/col.jpg" alt="Dishes from Song &amp; Sazón" width="640" height="800">
+    <time class="left" datetime="2026-06-23">06/23/26</time>
+    <img class="portrait right" data-code="JPN" src="images/thumbs/jpn.jpg" alt="Dishes from Izakaya Seki" width="640" height="800">
+    <time class="right" datetime="2026-06-25">06/25/26</time>
+    <img class="portrait right" data-code="MAR" src="images/thumbs/mar.jpg" alt="Dishes from Fettoosh" width="640" height="800">
+    <time class="right" datetime="2026-06-26">06/26/26</time>
+    <img class="portrait right" data-code="AUS" src="images/thumbs/aus.jpg" alt="Dishes from Bluestone Lane" width="640" height="800">
+    <time class="right" datetime="2026-06-27">06/27/26</time>
+    <img class="portrait left" data-code="ECU" src="images/thumbs/ecu.jpg" alt="Dishes from Las Delicias del Gato" width="640" height="800">
+    <time class="left" datetime="2026-06-28">06/28/26</time>
+    <img class="portrait left" data-code="POR" src="images/thumbs/por.jpg" alt="Dishes from Tavira" width="640" height="800">
+    <time class="left" datetime="2026-07-02">07/02/26</time>
+    <img class="landscape left" data-code="ESP" src="images/thumbs/esp.jpg" alt="Dishes from Boqueria" width="800" height="600">
+    <time class="left" datetime="2026-08-12">08/12/26</time>
+    <img class="landscape right" data-code="EGY" src="images/thumbs/egy.jpg" alt="Dishes from King of Koshary" width="800" height="600">
+    <time class="right" datetime="2026-08-22">08/22/26</time>
+    <img class="landscape right" data-code="KOR" src="images/thumbs/kor.jpg" alt="Dishes from Hangang Korean Cuisine" width="800" height="600">
+    <time class="right" datetime="2026-08-26">08/26/26</time>
+    <img class="landscape right" data-code="USA" src="images/thumbs/usa.jpg" alt="Dishes from Spelunker’s Frozen Custard &amp; Cavern Burgers" width="800" height="600">
+    <time class="right" datetime="2026-08-29">08/29/26</time>
+    <img class="landscape right" data-code="RSA" src="images/thumbs/rsa.jpg" alt="Dishes from Nando’s" width="800" height="600">
+    <time class="right" datetime="2026-09-03">09/03/26</time>
+    <img class="landscape left" data-code="COD" src="images/thumbs/cod.jpg" alt="Dishes from World Bank cafeteria" width="800" height="600">
+    <time class="left" datetime="2026-09-16">09/16/26</time>
+    <img class="landscape left" data-code="ARG" src="images/thumbs/arg.jpg" alt="Dishes from El Patio" width="800" height="600">
+    <time class="left" datetime="2026-09-18">09/18/26</time>
+    <img class="landscape left" data-code="CAN" src="images/thumbs/can.jpg" alt="Dishes from Popup Poutine" width="800" height="600">
+    <time class="left" datetime="2026-09-19">09/19/26</time>
+    <img class="portrait left" data-code="MEX" src="images/thumbs/mex.jpg" alt="Dishes from Oyamel" width="640" height="800">
+    <time class="left" datetime="2026-09-24">09/24/26</time>
+    <img class="portrait right" data-code="TUR" src="images/thumbs/tur.jpg" alt="Dishes from Istanbul Kitchen" width="640" height="800">
+    <time class="right" datetime="2026-10-04">10/04/26</time>
+    <img class="portrait right" data-code="SWE" src="images/thumbs/swe.jpg" alt="Dishes from IKEA" width="640" height="800">
+    <time class="right" datetime="2026-10-20">10/20/26</time>
+    <img class="portrait right" data-code="GHA" src="images/thumbs/gha.jpg" alt="Dishes from Rahama African Restaurant" width="640" height="800">
+    <time class="right" datetime="2026-10-24">10/24/26</time>
+    <img class="landscape left" data-code="ALG" src="images/thumbs/alg.jpg" alt="Dishes from Serine’s Algerian Cuisine USA" width="800" height="600">
+    <time class="left" datetime="2026-11-22">11/22/26</time>
+    <img class="landscape left" data-code="SEN" src="images/thumbs/sen.jpg" alt="Dishes from Koité Grill" width="800" height="600">
+    <time class="left" datetime="2026-11-29">11/29/26</time>
+    <img class="landscape left" data-code="NOR" src="images/thumbs/nor.jpg" alt="Dishes from Annual Norwegian Tree Lighting Ceremony" width="800" height="600">
+    <time class="left" datetime="2026-12-03">12/03/26</time>
+    <img class="portrait right" data-code="GER" src="images/thumbs/ger.jpg" alt="Dishes from Prost" width="640" height="800">
+    <time class="right" datetime="2026-12-04">12/04/26</time>
+    <div class="slot portrait right" data-code="NED">Netherlands</div>
+    <div class="slot portrait right" data-code="SCO">Scotland</div>
+    <div class="slot portrait right" data-code="BRA">Brazil</div>
+    <div class="slot portrait left" data-code="FRA">France</div>
+    <div class="slot portrait left" data-code="BEL">Belgium</div>
+    <div class="slot portrait left" data-code="PAR">Paraguay</div>
+    <div class="slot portrait right" data-code="SUI">Switzerland</div>
+    <div class="slot none-found landscape right" data-code="CRO">Croatia<small>none found</small></div>
+    <div class="slot none-found landscape right" data-code="BIH">Bosnia and Herzegovina<small>none found</small></div>
+      <div class="veil" hidden></div>
+      <aside class="card" hidden></aside>
+    </div>
+  </section>
+  </div>
+
+  <!-- ===== charts ===== -->
+  <section id="charts" data-view="charts">
+    <section id="charts-swarm">
+      <h2>How many places did we find for each team?</h2>
+      <div class="legend" id="swarm-legend"></div>
+      <figure id="swarm"></figure>
+    </section>
+
+    <section id="charts-regroup">
+      <h2>Sort them out.</h2>
+      <p class="lede">Each flag is one place to eat.</p>
+      <div class="legend" id="regroup-legend"></div>
+      <div class="regroup-buttons" role="group" aria-label="Sort the places">
+        <button type="button" data-by="conf" aria-pressed="true">By confederation</button>
+        <button type="button" data-by="state" aria-pressed="false">By location</button>
+        <button type="button" data-by="chain" aria-pressed="false">Chain or not</button>
+        <button type="button" data-by="kind" aria-pressed="false">By kind of place</button>
+      </div>
+      <figure id="regroup"></figure>
+    </section>
+  </section>
+
+  <!-- ===== tile map ===== -->
+  <section id="map" data-view="map">
+    <section id="map-section">
+      <h2>A map, sort of</h2>
+      <p class="lede">Each tile is a DC neighborhood or a town in Maryland or Virginia, placed roughly where it is.<br>
+        Each flag is one place. A chain shows up once, at one of its locations.</p>
+      <div class="legend" id="map-legend"></div>
+      <figure id="hexmap"></figure>
+    </section>
+  </section>
+
+
+  <!-- ===== digestif: short pieces of writing, the after-dinner part, in columns like a newspaper page.
+       Out of 10 parts of the width: a piece (3), a gap (0.75), a piece (2.75), a gap (0.75), a piece (2.75). ===== -->
+  <section id="digestif" data-view="digestif">
+    <!-- no heading on the page: the nav names it, like Plates -->
+    <div class="columns">
+
+      <article class="piece">
+        <h3>Ghanaian restaurants in DMV</h3>
+        <p>Ghana is a really interesting one. Of the 34 teams we searched for, it’s one of the ones with the most restaurants in the area, more than 7, yet it was the hardest of those to search for.</p>
+        <p>As usual, we started with Google Maps. None of the results were listed under the category “Ghanaian restaurant.” They were listed as “African restaurant” or “West African restaurant,” some were just “Restaurant,” and a few were even “East African restaurant.” We didn’t search any further there. We understand, though, labeling a restaurant “African” or “West African” may put it in front of more people.</p>
+        <p>We then searched Google for “Ghanaian restaurant in DC” and “Ghanaian restaurant near me.” We got a few Google-recommended places, a Yelp list, and some results from restaurant websites and personal blogs. Their snippets included lines like:</p>
+        <ul>
+          <li>“Only Ghanaian restaurant in the city, Appioo.” I actually walked past it on my way to an Ivorian restaurant on H St., so I know it’s real.</li>
+          <li>“Ghanaian Inspired kitchen in the Heart of Gaithersburg.” This is Rainbow Gaithersburg. They describe themselves as “Ghanaian inspired” on their website.</li>
+        </ul>
+        <p>I also asked an AI chatbot (Claude Opus 5.5 medium effort) to list all the Ghanaian restaurants in DC, VA, and MD. I started with the names that showed up across all these sources: Google Maps, Google’s recommendations, Yelp, and the AI.</p>
+        <ol>
+          <li>Calabash African Cuisine &amp; Bar. Its Instagram bio says “🇬🇭 Urban West-African food.” It never actually mentions “Ghana,” but the flag appears in both the bio and the profile photo.</li>
+          <li>Bukom. It has two websites for the same location. The first one I found says West African and Ethiopian food, so I didn’t understand why it showed up in my results. I asked the AI how the restaurant was connected to Ghana. It said Bukom is an old neighborhood in Accra, Ghana’s capital, known for producing boxers, so the name has a Ghanaian flavor. It also said reviews mention a change in management about a month ago, followed by a renovation. The second website, though, says “Ghanaian and Caribbean cuisine” on its front page. That may reflect either the old management or the new one. Other than that, one of its Instagram accounts shows only a Jamaican flag. I’m still confused, so I left it off the list for now.</li>
+          <li>Elmina. It’s contemporary Ghanaian, which is clear from its website branding.</li>
+          <li>Rahama. Its website and Instagram both say Ghanaian. It has several locations, and the original one is in Woodbridge, VA. A Ghanaian friend who works in DC also recommended it. (We went there!)</li>
+        </ol>
+        <p>After that, the work was more mechanical. I looked up each restaurant’s website and social media to see how it describes itself.</p>
+        <ul>
+          <li>Hedzole: It gives a clear answer: “Ghanaian-American, Casual | Contemporary.”</li>
+          <li>Cape Coast Cuisine: The word “Ghana” appears on its Instagram, not in the bio or profile picture but in the post captions.</li>
+          <li>Monikay’s Kitchen: “Ghana” appears in its Google short description, and there’s a Ghana flag in its Instagram bio.</li>
+          <li>The Hunger Tamer: “Ghana” isn’t at the top of the homepage, but it appears further down and on the Our Story page.</li>
+          <li>Aburi Gardens: On the restaurant’s Facebook page, a 2020 photo shows the chef wearing clothes with the Ghana flag. It’s also in Woodbridge. The AI also told me that Aburi is a town in Ghana.</li>
+          <li>Akwaaba: I asked the AI why it counts as Ghanaian. It said “akwaaba” means “welcome” in Twi (Akan), a word you see everywhere in Ghana. But I couldn’t find the restaurant describing itself as Ghanaian anywhere.</li>
+          <li>Kumasi: The AI said Kumasi is a city in Ghana. One Google review calls the food authentic Ghanaian, but that’s a customer’s opinion, not the restaurant’s own claim. It’s also in Woodbridge, where Rahama and several other Ghanaian restaurants are, so maybe?</li>
+        </ul>
+        <p>I stopped there. I checked every restaurant the AI gave me, but it’s possible I missed some.</p>
+        <p>We also understand that the menus really are mixed. Many restaurants serve dishes from across West Africa, and some even add Caribbean food. Even for a restaurant with Ghanaian roots, a pan-West African label can be more accurate.</p>
+        <p>The clues are scattered, and building a complete list means checking every restaurant one by one, which takes a lot of work. For the clues that were words in Twi or place names in Ghana, I could only learn what they meant from the AI. I didn’t go further and look them up myself, so I just had to decide whether to trust the AI.</p>
+      </article>
+
+      <div class="empty" aria-hidden="true"></div>
+
+      <article class="piece">
+        <h3>The Closing, the Comings and Goings, and the 1998 Guide</h3>
+
+        <h4>The Closing: the moments my heart skipped a beat</h4>
+        <p><b>Ivorian.</b> Ivorian was one of the very first cuisines I went hunting for, right after Côte d’Ivoire beat Ecuador 1-0 on June 14. It quickly became clear there aren’t many in the area. Google/Yelp and an AI chatbot both recommended Ivo Restaurant in Lanham, Maryland, but when I looked it up, it had already closed in January 2026. I was really bummed. Luckily, we still have Spicy Water in DC, the only Ivorian restaurant in the area I could find.</p>
+        <p><b>Australian.</b> Eater DC and Washingtonian both wrote about Oz Restaurant and Bar in Clarendon, which was run by Australians, but had closed back in 2019. Now all we have are Bluestone Lane and Outback Steakhouse. Both are chains, and neither really serves what Australians actually eat.</p>
+        <p><b>Austrian.</b> I’d been to both Austrian places I knew of, Little Austria Strudel (at the Ballston farmers market) and Kafe Leopold in Georgetown. Then on June 20, I searched again and found out Kafe Leopold was closing the next day. I told myself, okay, it’s fine, I’ve been there. But finding out from their website just one day before still felt so, so sad.</p>
+        <p><b>Belgian.</b> Mussel Bar &amp; Grille in Arlington was right across from where we lived. We always saw the huge Belgian flag out front but never made it inside. It closed in December 2025, but the flag stayed up for a while. There’s still a location in Bethesda. Another Belgian place, Granville Moore’s on H Street, closed on October 31, 2026, after nearly 20 years. We never even got the chance to cross it off our list.</p>
+
+        <h4>The Comings and Goings</h4>
+        <p><b>Dutch.</b> I found a vendor called Dutch Dame Stroopwafels. Their Instagram and Facebook said they sold at a few FRESHFARM farmers markets. Their latest post was about nine weeks old when I commented in June, and I never got a reply. Then I went to the Mosaic farmers market, and they weren’t there (but I did get Little Austria Strudel there). So I figured, okay, there’s just no Dutch food in the DMV. (Pennsylvania Dutch doesn’t count, and neither does the Amish Dutch market in Germantown, Maryland. They’re actually German.) Then in September, while randomly scrolling Instagram, I saw that a new stroopwafel shop had opened in Georgetown!!! So exciting, right? I asked the owner, and they said there should be another stroopwafel vendor at the farmers market. I told them that vendor wasn’t there anymore. Nobody seems to know what happened to them. I guess it’s just a mystery.</p>
+        <p><b>Moroccan.</b> There’s a Moroccan food truck in Falls Church that parks in a fixed spot, and it’s on Google Maps. I went on a weekend afternoon, but it wasn’t there that day. The trip was still interesting, though. For one thing, the “Falls Church” mailing address covers a much bigger area than the tiny City of Falls Church itself, stretching into a big chunk of Fairfax County. On paper, it’s one of the richest places in the country. The City of Falls Church and Fairfax County both rank near the very top for median household income out of 3,000+ counties. But driving around, we found that it’s not just the stereotypical rich, white suburb. We ate at so many halal restaurants and stopped by halal grocery stores along the way, a lot of them around Bailey’s Crossroads. Of course, incomes vary a lot. About 61% of households in Seven Corners and 53% in Bailey’s Crossroads are either below the poverty line or barely getting by. While over at Tysons Galleria, one of the fanciest malls around, we heard so much Arabic too.</p>
+        <p><b>Paraguayan.</b> Tasty Empanadas Paraguayan Street Food is a roaming food truck. Their Instagram bio says they’re “the only Paraguayan food truck in the DMV area.” I’ve been following them for a while, but they usually park way out in Maryland, around Laurel, so I never made it there. In late November, the owner posted that they’re temporarily closed because of surgery and taking a break to rest, with no return date yet. Hopefully they’ll recover soon and I can finally catch them, sobs.</p>
+        <p><b>Swiss.</b> Stable DC is the only Swiss-run restaurant I found. We’re also counting The Melting Pot, the big American fondue chain (the one closest to where we lived closed on November 22 after 26 years, though plenty of other locations are still open). When I looked up Stable DC in the summer, their website said they were closed for the summer and would be back in the fall. And the great news is, they did come back, and they’re open now! After all the closings, it’s so exciting to see a restaurant actually come back when it said it would.</p>
+
+        <h4>The 1998 Guide</h4>
+        <p>A while after I started searching in July, I began thinking about sources beyond Google and AI chatbots. Part of it was that I saw a whole section of DC guidebooks at Barnes &amp; Noble, including <i>D.C. Cocktails</i> by Travis Mitchell, a book just about DC bars and their drinks. I thought, there must be restaurant guides too! Then I came across a <a href="https://archive.org/details/isbn_9780963440341" target="_blank" rel="noopener">scanned restaurant guide from 1998</a> that recommends more than 20,000 restaurants across the US. We can look up a city or a state, and within each place, the restaurants are sorted by cuisine, so we can see, for example, every French restaurant it recommended in DC.</p>
+        <p>It’s been more than 25 years. Claude helped me do a quick search, and of the 74 DC restaurants we checked, only about 20 are still open, about a quarter.</p>
+        <p>With that number in mind, it’s a little easier to let go when a restaurant closes. Closing seems to be a normal part of a restaurant’s life. We’re just glad we went to the ones we did while they were still around. The guide is a snapshot of one moment, just like the search results that sent me to the closed Ivorian place, and both get a little older every day.</p>
+        <p class="note"><a href="files/where-the-locals-eat-1998-dmv-excerpt.pdf" target="_blank" rel="noopener">The DC, Maryland, and Virginia pages (PDF)</a></p>
+      </article>
+
+      <div class="empty" aria-hidden="true"></div>
+
+      <article class="piece">
+        <h3>The Chefs, the Brands, and Where to Draw the Line</h3>
+        <p>Our original rule was that we wouldn’t count fusion food. But a lot of the time, “categories and classifications” just don’t work. There are so many gray areas, and maybe more edge cases we haven’t even found yet.</p>
+        <p><b>Australian.</b> The only two Australian places we have are Bluestone Lane and Outback Steakhouse. Bluestone Lane was started by an Australian and is inspired by Melbourne’s café culture, but the menu is pretty American, except maybe the flat white. Outback is “Australian themed,” but it was founded in Florida by Americans and serves American food. We still count both, because they’re what we have.</p>
+        <p><b>Wolfgang Puck.</b> He is Austrian, and obviously he does Californian-American food. We counted him anyway, mostly because at this year’s Oscars after-party he served his mom’s apple strudel, her own recipe, lol. The only other Austrian place is Little Austria Strudel, which is based in Sterling, VA and shows up at a few FRESHFARM farmers markets. Kafe Leopold in Georgetown closed this year. And we’d already counted Bluestone Lane and Outback for Australia, so why not here.</p>
+        <p><b>South African.</b> Nando’s is a South African brand, started in Johannesburg by a Portuguese-born guy and a South African guy, and the chicken is Portuguese-Mozambican peri-peri. It counts for South Africa here. Otherwise we’d have nothing for South Africa at all.</p>
+        <p><b>Argentine.</b> We know Dolcezza, the local gelato and coffee brand, is really good and really popular, but I knew nothing about its Argentine story before this. The founders got the idea back in Buenos Aires and wanted to make Argentine-style gelato. That style comes from Italian immigrants, who opened a lot of the ice cream shops in Buenos Aires. We didn’t count it, though.</p>
+        <p><b>Algerian.</b> Near Eastern Market there’s Boulangerie Saint Georges, a French bakery whose owner is Algerian. Algerian culture carries a lot of French, after more than a century of French rule. We didn’t count it, though, since we already had an Algerian place, Serine’s in Alexandria. If we were willing to go further, there are more Algerian places in Philly. And if Cape Verde had won a game, there are several Cape Verdean places in Providence.</p>
+        <p><b>Scottish; Gordon Ramsay.</b> There’s not much Scottish food in the area, honestly almost none, so we counted Scotch whisky at The MacMillan Whisky Room in Fairfax. (The Scotch egg isn’t Scottish, by the way.) But during our very “dedicated” search, we found Fish Shop right on the Wharf, a restaurant that started in Ballater, a small village in the Scottish Highlands. The DC one serves Chesapeake crab and Virginia trout, not Scottish food, so it’s not on our list. Gordon Ramsay’s Hell’s Kitchen and Fish &amp; Chips are on the Wharf too. He was born in Scotland but grew up in England, and the food isn’t really Scottish, so this time we counted those two as English.</p>
+        <p><b>Dutch.</b> Other than stroopwafels and stamppot, some Dutch food is Indonesian-influenced, like rijsttafel, the “rice table,” a big spread of many small Indonesian dishes served with rice. So it’s not only the colonized place that gets influenced by the colonizer, it goes the other way too. Artha Rini Indonesian Restaurant in Kensington, MD has rijsttafel on their special menu, but since it’s still an Indonesian restaurant, we’re not counting it here.</p>
+        <p><b>Edward Lee.</b> He’s Korean American, and both Korean and American restaurants in the DC area are pretty much countless lol. For Korean, there are so many in Annandale and all around Northern Virginia. American food is everywhere, even more, so it was hard to fit all the places I love into just seven, and we had to choose. Succotash is definitely one of my favorite places in DC. It’s Southern food with Korean touches. Shia is Korean, but it’s modern Korean fine dining with a tasting menu. We didn’t count either of them here.</p>
+        <p><b>José Andrés.</b> He is DMV-based Spanish, but he opens restaurants of every kind. Jaleo is Spanish, so it counts for Spain. Zaytinya counts for Türkiye, and Oyamel for Mexico. They’re all very good. Casa Teresa, also on our Spain list, is run by Rubén García, who worked with Andrés for years.</p>
+        <p><b>Marcus Samuelsson.</b> He was born in Ethiopia, grew up in Sweden, and has several restaurants in NYC. Marcus DC in NoMa is “Swediopian,” so we didn’t count it for Sweden. For Sweden we’re just sticking with IKEA. And Ethiopian food is one of DC’s own specialties anyway.</p>
+      </article>
+    </div>
+
+    <!-- the very end of the page: other projects about eating the world's food -->
+    <aside class="related">
+      <h3>Related projects</h3>
+      <ul>
+        <li><a href="https://www.tasteatlas.com/map" target="_blank" rel="noopener">TasteAtlas</a> · a world map of local dishes</li>
+        <li><a href="https://www.unitednationsoffood.com" target="_blank" rel="noopener">United Nations of Food</a> · food from every country, without leaving New York City</li>
+        <li><a href="https://storymaps.arcgis.com/stories/eb4fffb4263a4373b74316ba86714fb6" target="_blank" rel="noopener">How New York City Eats</a> · a map of NYC’s restaurants, bars, and cafes</li>
+      </ul>
+    </aside>
+  </section>
+
+  </main>
+
+
+  <!-- the large photo, opened from the "Our plate" button on a card -->
+  <dialog class="viewer"><img alt=""></dialog>
+  <!-- chart tooltip -->
+  <div class="tip" hidden></div>
+
+  <!-- the scripts are ES modules: views.js starts the page and imports the files it needs, which
+       import theirs (data.js, shared.js, plates.js, charts.js, map.js). "d3" below names the one
+       copy of D3 they all import -->
+  <script type="importmap">
+    { "imports": { "d3": "https://cdn.jsdelivr.net/npm/d3@7.9.0/+esm" } }
+  </script>
+  <script type="module" src="views.js"></script>
+</body>
+</html>

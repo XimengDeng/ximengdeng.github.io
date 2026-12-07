@@ -1,0 +1,574 @@
+/* One long page: Home, Plates, Charts and Map are sections you scroll through.
+   The header stays on top; its nav jumps to a section and marks the one you are in (views.js). */
+
+/* ---------- shared: page, header, nav ---------- */
+
+* { box-sizing: border-box; }
+
+:root {
+  --head: 3.4rem;              /* height of the sticky header, so sections can leave room for it */
+  --col: min(100%, 1000px);    /* the charts' width */
+  --wall: min(100%, 1304px);   /* the photo wall: 34 columns, 17 on each side of the middle line; at full width a photo is 94px */
+  --map-col: min(100%, 1400px);   /* the map gets more: up to its full drawn size */
+
+  /* The type sizes. Every font-size on the site is one of these six (the dates and team names on
+     the photo wall are the one exception: they scale with the wall). Change a size here and it changes everywhere. */
+  --t-display: clamp(1.6rem, 2.8vw, 2.6rem);   /* section headings; the name and dates on Home */
+  --t-lead:    clamp(1.25rem, 2.1vw, 1.95rem); /* the statement on Home */
+  --t-title:   1.3rem;     /* a country's name on its card */
+  --t-body:    0.9375rem;  /* 15px: everything else by default; chart row and group names; tooltip titles */
+  --t-label:   0.875rem;   /* 14px: legends, column headings, buttons, card text, counts, tooltips */
+  --t-small:   0.75rem;    /* 12px: addresses, placeholders, map tile names, notes */
+}
+
+html {
+  scroll-behavior: smooth;     /* nav links glide to their section */
+  scroll-snap-type: y proximity;   /* a gentle pull to the top of Home and Plates when you stop near it */
+  scroll-padding-top: var(--head);
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  padding: 0 1.25rem 1.25rem;
+  font: var(--t-body)/1.3 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: #161616;
+  background: #fff;
+}
+
+header {
+  position: sticky;            /* stays at the top while the page scrolls under it */
+  top: 0;
+  z-index: 20;
+  display: flex;               /* the nav on the right; the title line sits over the left (.intro h1) */
+  justify-content: flex-end;
+  align-items: baseline;
+  min-height: var(--head);
+  padding: 1.25rem 0 0.75rem;
+  background: #fff;
+}
+
+/* The title line lives inside .intro (Home + Plates), pulled up into the header row.
+   position: sticky keeps it there only while .intro is on screen; as the bottom of Plates
+   goes up, the line goes up with it, so Charts and Map have just the nav. No JS involved. */
+.intro h1 {
+  position: sticky;
+  top: 0;
+  z-index: 21;                 /* above the white header */
+  width: fit-content;
+  max-width: calc(100% - 17rem);   /* keeps clear of the nav */
+  height: var(--head);
+  /* the bottom margin makes it leave one header-height early, so it is gone by the time Charts reaches
+     the header; the top margin pulls it back up into the header row, so it takes no room in the page */
+  margin: calc(-2 * var(--head)) 0 var(--head);
+  padding: 1.25rem 0 0.75rem;  /* same as the header, so it lines up with the nav */
+  font: inherit;
+}
+/* the grey line(s) under a chart's or the map's heading; a long one is broken by hand after its first sentence */
+.lede { margin: 0.5rem 0 1.2rem; color: #6f6d68; }
+.load-error { margin: 1rem 0 0; padding: 0.6rem 0.8rem; background: #fbeee9; color: #8a3b22; }
+
+nav { display: flex; gap: 1.2rem; }
+nav a { color: #8d8c88; text-decoration: none; }
+nav a:hover { color: #161616; }
+nav a[aria-current="page"] { color: #161616; text-decoration: underline; text-underline-offset: 0.25em; }
+
+/* Home and Plates each fill one screen below the header, and the page snaps gently to them;
+   Charts and Map are as tall as they need to be and scroll freely */
+section[data-view="home"],
+section[data-view="plates"] {
+  min-height: calc(100vh - var(--head));
+  scroll-snap-align: start;
+}
+
+/* ======================================================================
+   section: home — the statement, large, with lots of air around it
+   ====================================================================== */
+
+section[data-view="home"] {
+  display: flex;
+  align-items: center;          /* the statement sits in the middle of the screen */
+  padding: 6vh 0 8vh;
+}
+.statement {
+  display: grid;                /* the name and dates at the page's left edge, the statement in the middle */
+  grid-template-columns: minmax(max-content, 1.6fr) auto 1fr;   /* more room on the left: the statement sits right of center */
+  column-gap: 3vw;
+  align-items: start;           /* same size and line height on both sides, so the first lines sit level */
+  width: 100%;
+}
+.statement .text { grid-column: 2; }
+.statement .muted { color: #aaa8a3; }
+.statement p {
+  margin: 0;
+  max-width: 24em;              /* in the paragraph's own (large) size: about 11–12 words a line */
+  font-size: var(--t-lead);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.012em;
+  text-wrap: pretty;
+}
+.statement .text > p { margin-bottom: 1.1em; }    /* the gap after the first paragraph */
+.statement .lines p + p { margin-top: 0.5em; }   /* the second paragraph: three short blocks, close together */
+
+/* the name and dates: one style for both, larger than the statement */
+.statement .byline {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35em;
+  font-size: var(--t-display);
+  line-height: 1.1;
+  white-space: nowrap;
+  color: #8d8c88;               /* grey, both lines */
+}
+/* the credit around the name, small: "Made by" on top, level with the statement's first line;
+   "and Claude" under the name, lined up with its right end. The block is as wide as the name. */
+.statement .byline .who { align-self: flex-start; display: flex; flex-direction: column; gap: 0.3rem; }
+.statement .byline .credit { font-size: var(--t-label); font-weight: 400; line-height: 1.3; }
+.statement .byline .credit:not(.above) { align-self: flex-end; }
+/* on a wide screen the name stays level with the statement's first line and the dates drop
+   to the middle of the statement's height, which is the middle of the screen */
+@media (min-width: 601px) {
+  .statement .byline { position: relative; align-self: stretch; }
+  .statement .byline .when { position: absolute; top: 50%; left: 0; transform: translateY(-50%); }
+}
+
+/* ======================================================================
+   section: plates
+   ====================================================================== */
+
+section[data-view="plates"] {
+  position: relative;
+  display: flex;               /* centers the photo wall in the section */
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 0 2rem;
+}
+
+/* how to use the wall, top right of the section */
+
+/* ---------- photo cluster: grid ---------- */
+
+.cluster {
+  /* 34 columns, 17 on each side of the middle line. Every item sits in the same grid row, so they stack on one spot;
+     grid-column sets left edge and width, margin-top pushes it down.
+     margin-top is in cqw (1% of the cluster's width), so it all scales together. */
+  container-type: inline-size;
+  --gap: 1.762;                 /* the column gap, in % of the wall: room for a date and the next name, with open space between them */
+  --date: 2.163cqw;             /* the size of the dates; the team names are a size below */
+  display: grid;
+  grid-template-columns: repeat(34, minmax(0, 1fr));   /* minmax(0, …): a label can never widen its column and shrink the photos */
+  column-gap: calc(var(--gap) * 1%);
+  width: var(--wall);
+}
+
+.cluster > [data-code] {
+  grid-row: 1;
+  grid-column: var(--c) / span var(--s);
+  margin-top: calc(var(--y) * 1cqw);
+  align-self: start;
+  width: 100%;
+}
+
+/* ---------- photo cluster: positions ---------- */
+
+/* --c: first column; --s: columns spanned; --y: downward offset as a percentage of the wall width.
+   Each date follows its photo in HTML and sits in the column immediately to its right
+   (the team name, in the column to its left, is placed by plates.js from these). */
+.cluster > [data-code="CIV"] { --c: 2; --s: 3; --y: 0.00; }
+.cluster > [data-code="CIV"] + time { --c: 5; --y: 0.00; }
+.cluster > [data-code="AUT"] { --c: 6; --s: 3; --y: 0.00; }
+.cluster > [data-code="AUT"] + time { --c: 9; --y: 0.00; }
+.cluster > [data-code="ENG"] { --c: 10; --s: 3; --y: 0.00; }
+.cluster > [data-code="ENG"] + time { --c: 13; --y: 0.00; }
+.cluster > [data-code="COL"] { --c: 14; --s: 3; --y: 0.00; }
+.cluster > [data-code="COL"] + time { --c: 17; --y: 0.00; }
+.cluster > [data-code="JPN"] { --c: 20; --s: 3; --y: 0.00; }
+.cluster > [data-code="JPN"] + time { --c: 23; --y: 0.00; }
+.cluster > [data-code="MAR"] { --c: 24; --s: 3; --y: 0.00; }
+.cluster > [data-code="MAR"] + time { --c: 27; --y: 0.00; }
+.cluster > [data-code="AUS"] { --c: 28; --s: 3; --y: 0.00; }
+.cluster > [data-code="AUS"] + time { --c: 31; --y: 0.00; }
+.cluster > [data-code="ECU"] { --c: 4; --s: 3; --y: 10.32; }
+.cluster > [data-code="ECU"] + time { --c: 7; --y: 10.32; }
+.cluster > [data-code="POR"] { --c: 8; --s: 3; --y: 10.32; }
+.cluster > [data-code="POR"] + time { --c: 11; --y: 10.32; }
+.cluster > [data-code="ESP"] { --c: 12; --s: 3; --y: 10.32; }
+.cluster > [data-code="ESP"] + time { --c: 15; --y: 10.32; }
+.cluster > [data-code="EGY"] { --c: 18; --s: 3; --y: 10.32; }
+.cluster > [data-code="EGY"] + time { --c: 21; --y: 10.32; }
+.cluster > [data-code="KOR"] { --c: 22; --s: 3; --y: 10.32; }
+.cluster > [data-code="KOR"] + time { --c: 25; --y: 10.32; }
+.cluster > [data-code="USA"] { --c: 26; --s: 3; --y: 10.32; }
+.cluster > [data-code="USA"] + time { --c: 29; --y: 10.32; }
+.cluster > [data-code="RSA"] { --c: 30; --s: 3; --y: 10.32; }
+.cluster > [data-code="RSA"] + time { --c: 33; --y: 10.32; }
+.cluster > [data-code="COD"] { --c: 2; --s: 3; --y: 20.64; }
+.cluster > [data-code="COD"] + time { --c: 5; --y: 20.64; }
+.cluster > [data-code="ARG"] { --c: 6; --s: 3; --y: 20.64; }
+.cluster > [data-code="ARG"] + time { --c: 9; --y: 20.64; }
+.cluster > [data-code="CAN"] { --c: 10; --s: 3; --y: 20.64; }
+.cluster > [data-code="CAN"] + time { --c: 13; --y: 20.64; }
+.cluster > [data-code="MEX"] { --c: 14; --s: 3; --y: 20.64; }
+.cluster > [data-code="MEX"] + time { --c: 17; --y: 20.64; }
+.cluster > [data-code="TUR"] { --c: 20; --s: 3; --y: 20.64; }
+.cluster > [data-code="TUR"] + time { --c: 23; --y: 20.64; }
+.cluster > [data-code="SWE"] { --c: 24; --s: 3; --y: 20.64; }
+.cluster > [data-code="SWE"] + time { --c: 27; --y: 20.64; }
+.cluster > [data-code="GHA"] { --c: 28; --s: 3; --y: 20.64; }
+.cluster > [data-code="GHA"] + time { --c: 31; --y: 20.64; }
+.cluster > [data-code="ALG"] { --c: 4; --s: 3; --y: 30.96; }
+.cluster > [data-code="ALG"] + time { --c: 7; --y: 30.96; }
+.cluster > [data-code="SEN"] { --c: 8; --s: 3; --y: 30.96; }
+.cluster > [data-code="SEN"] + time { --c: 11; --y: 30.96; }
+.cluster > [data-code="NOR"] { --c: 12; --s: 3; --y: 30.96; }
+.cluster > [data-code="NOR"] + time { --c: 15; --y: 30.96; }
+.cluster > [data-code="GER"] { --c: 18; --s: 3; --y: 30.96; }
+.cluster > [data-code="GER"] + time { --c: 21; --y: 30.96; }
+.cluster > [data-code="NED"] { --c: 22; --s: 3; --y: 30.96; }
+.cluster > [data-code="SCO"] { --c: 26; --s: 3; --y: 30.96; }
+.cluster > [data-code="BRA"] { --c: 30; --s: 3; --y: 30.96; }
+.cluster > [data-code="FRA"] { --c: 6; --s: 3; --y: 41.28; }
+.cluster > [data-code="BEL"] { --c: 10; --s: 3; --y: 41.28; }
+.cluster > [data-code="PAR"] { --c: 14; --s: 3; --y: 41.28; }
+.cluster > [data-code="SUI"] { --c: 20; --s: 3; --y: 41.28; }
+.cluster > [data-code="CRO"] { --c: 24; --s: 3; --y: 41.28; }
+.cluster > [data-code="BIH"] { --c: 28; --s: 3; --y: 41.28; }
+
+/* every photo keeps its orientation, at one shared shape each; the crop keeps the middle of the picture */
+.cluster img { height: auto; object-fit: cover; display: block; }
+.cluster .landscape { aspect-ratio: 4 / 3; }
+.cluster .portrait  { aspect-ratio: 4 / 5; }
+
+/* the day we ate it (right of the photo) and the team's name (left of it, added by plates.js),
+   each written downward in the narrow space between two photos, starting level with the photo's
+   top. Each spans its column plus the two gaps beside it and leans toward its own photo, a little
+   way off, so the space between a date and the next photo's name stays open. Neither catches the
+   mouse, so hovering and clicking still reach the photos. Sizes are in cqw so they scale with the wall. */
+.cluster > time,
+.cluster > .team {
+  grid-row: 1;
+  grid-column: var(--c) / span 1;
+  margin-top: calc(var(--y) * 1cqw);
+  margin-left: calc(var(--gap) * -1cqw);         /* out over the gap on each side */
+  width: calc(100% + var(--gap) * 2cqw);
+  align-self: start;
+  display: flex;
+  flex-direction: column;       /* in vertical writing this runs right to left */
+  writing-mode: vertical-rl;
+  color: #e3e0da;               /* pale, so the labels stay behind the photos */
+  line-height: 0.85;
+  letter-spacing: 0.02em;
+  pointer-events: none;
+}
+.cluster > time {
+  justify-content: flex-end;    /* the left side: by its photo */
+  padding-left: 0.3cqw;
+  font-size: var(--date);
+  font-variant-numeric: tabular-nums;
+}
+.cluster > .team {
+  justify-content: flex-start;  /* the right side: by its photo */
+  padding-right: 0.3cqw;
+  font-size: calc(var(--date) * 0.55);
+  line-height: 0.75;
+  text-transform: uppercase;    /* capitals, so no letter hangs below the line (g, y) */
+}
+
+/* placeholders for photos still to come */
+.slot {
+  display: flex;              /* centers the country name */
+  align-items: center;
+  justify-content: center;
+  padding: 0.4em;
+  background: #dcdad5;
+  color: #8d8a83;
+  font-size: var(--t-small);
+  text-align: center;
+}
+/* a team that won a game but we found no place for: an outline only, dotted like its ring in the charts */
+.slot.none-found {
+  flex-direction: column;
+  gap: 0.3em;
+  background: none;
+  border: 1px dotted #a9a69f;
+}
+.slot.none-found small { font-size: var(--t-small); font-style: italic; color: #a9a69f; }
+
+/* ---------- hover or click: the other half fades, the card shows beside the line ---------- */
+
+.cluster {
+  position: relative;         /* the veil and card are placed inside the cluster */
+  --line: 50%;                /* the gap between columns 17 and 18 */
+}
+
+/* plates.js sets data-active="left" or "right": the side of the photo you're on */
+.cluster > [data-code] { transition: filter 0.25s; }
+.cluster[data-active="left"]  .right,
+.cluster[data-active="right"] .left { filter: grayscale(1); }
+
+/* the photo the card belongs to */
+.cluster .is-active { outline: 2px solid #161616; outline-offset: 1px; }   /* a thin white edge, kept close so it stays clear of the name and date beside the photo */
+
+/* a pale sheet over the faded half, so the card stands out */
+.veil {
+  position: absolute;
+  top: -1.5%;
+  bottom: -1.5%;
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid #e2e0db;
+  pointer-events: none;       /* photos underneath can still be hovered and clicked */
+}
+.cluster[data-active="left"]  .veil { left: calc(var(--line) + 0.35%); right: -1.5%; }
+.cluster[data-active="right"] .veil { right: calc(100% - var(--line) + 0.35%); left: -1.5%; }
+
+.card {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24.2%;                /* about 280px on a full-size wall */
+  max-height: 100%;
+  overflow: auto;
+  padding: 1.1rem 1.3rem;
+  background: #fff;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.12);
+  font-size: var(--t-label);
+  z-index: 1;
+}
+.cluster[data-active="left"]  .card { left: calc(var(--line) + 1.4%); }
+.cluster[data-active="right"] .card { right: calc(100% - var(--line) + 1.4%); }
+.card.pinned { box-shadow: 0 2px 14px rgba(0, 0, 0, 0.12), 0 0 0 1px #161616; }
+
+.veil[hidden], .card[hidden] { display: none; }
+
+.card h2 { margin: 0; font-size: var(--t-title); font-weight: 500; }
+.card .dish { margin: 0.2rem 0 0.8rem; font-style: italic; color: #6f6d68; }
+.card .cuisine { margin: -0.4rem 0 0.8rem; color: #8d8c88; font-size: var(--t-small); }   /* a team we found no place for */
+.card ul { margin: 0; padding: 0; list-style: none; }
+.card li { padding: 0.35rem 0; border-top: 1px solid #e6e4df; }
+.card li span { display: block; color: #8d8c88; font-size: var(--t-small); }
+/* the place our photo is from: a pale band, and its "Our plate" button on a line of its own */
+.card li.ours { margin: 0 -0.5rem; padding: 0.45rem 0.5rem 0.55rem; background: #f4f2ed; }
+.card li.ours .view-photo { display: inline-block; margin-top: 0.4rem; }
+.card .count {               /* bottom row: the number of places, on the right */
+  display: flex;
+  align-items: center;
+  margin: 0.6rem 0 0;
+  color: #8d8c88;
+}
+.card .count span { margin-left: auto; }
+.view-photo {
+  padding: 0.25rem 0.6rem;
+  border: 1px solid #161616;
+  background: #fff;
+  color: #161616;
+  font: inherit;
+  font-size: var(--t-small);
+  cursor: zoom-in;
+}
+.view-photo:hover { background: #161616; color: #fff; }
+
+/* the large photo over a dark backdrop */
+.viewer {
+  padding: 0;
+  border: 0;
+  background: none;
+  max-width: 94vw;
+  max-height: 94vh;
+  cursor: zoom-out;
+}
+.viewer::backdrop { background: rgba(20, 20, 20, 0.88); }
+.viewer img { display: block; max-width: 94vw; max-height: 94vh; width: auto; height: auto; }
+
+/* ======================================================================
+   view: map (as wide as the window; the tiles need the room)
+   ====================================================================== */
+
+/* ======================================================================
+   section: digestif — short pieces in columns, like a newspaper page
+   ====================================================================== */
+
+section[data-view="digestif"] {
+  margin-top: 4rem;
+  padding: 1rem 0 4rem;
+  line-height: 1.5;
+}
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 0.75fr) minmax(0, 2.75fr) minmax(0, 0.75fr) minmax(0, 2.75fr);   /* piece, gap, piece, gap, piece */
+  column-gap: 2rem;
+  align-items: stretch;        /* every column as tall as the longest, so the rules run the full height */
+}
+/* a thin rule between columns, as in print, in the middle of the gap */
+.columns > * + * { border-left: 1px solid #ecebe7; padding-left: 1rem; margin-left: -1rem; }
+.piece h3 { margin: 0 0 0.8rem; font-size: var(--t-title); font-weight: 500; line-height: 1.2; }
+.piece p { margin: 0 0 0.8em; }
+.piece ul, .piece ol { margin: 0 0 0.8em; padding-left: 1.2em; }
+.piece li + li { margin-top: 0.4em; }
+.piece h4 { margin: 1.6em 0 0.6em; font-size: var(--t-body); font-weight: 500; }   /* a part within a piece */
+.piece b { font-weight: 500; }   /* the run-in label at the start of a paragraph: "Ivorian." */
+.piece .note { font-size: var(--t-small); }   /* a line at the end of a part, like the link to the guide's pages */
+.piece mark.draft { background: #fbf3d9; color: inherit; }   /* wording still being rewritten */
+.columns .empty { min-height: 10rem; }
+
+/* related projects, after the columns: a thin rule above, like the rules between columns */
+.related { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #ecebe7; font-size: var(--t-label); }
+.related h3 { margin: 0 0 0.6rem; font-size: var(--t-body); font-weight: 500; }
+.related ul { margin: 0; padding: 0; list-style: none; }
+.related li + li { margin-top: 0.3em; }
+/* links in the writing and in related projects: underlined like the nav's current link */
+.piece a, .related a { color: #161616; text-underline-offset: 0.25em; }
+.piece a:hover, .related a:hover { color: #8d8c88; }
+
+section[data-view="map"] {
+  width: var(--map-col);       /* centered; the heading, text and map share its left edge */
+  margin: 4rem auto 0;         /* room after the charts; outside the section, so the nav still lands on the heading */
+  line-height: 1.4;
+}
+#map-section { padding: 1rem 0 2rem; }
+#map-section h2 { margin: 0; font-size: var(--t-display); font-weight: 500; letter-spacing: -0.01em; }
+#hexmap { margin: 0; overflow-x: auto; }   /* on a phone the map keeps its size and scrolls sideways */
+/* map.js draws the map at the size the flags need; here it is scaled to the column's width */
+#hexmap svg { display: block; width: 100%; height: auto; overflow: visible; }
+#hexmap svg text { font-family: inherit; }   /* family only: the label classes set their own sizes */
+.map-tile { stroke: #c9c6bf; stroke-width: 1; }
+.map-name { fill: #161616; font-size: var(--t-small); }   /* map.js shrinks a name that doesn't fit its tile */
+.map-region { fill: #b9b6af; font-size: var(--t-label); letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* ======================================================================
+   view: charts (everything scoped to it, so nothing leaks into plates)
+   ====================================================================== */
+
+section[data-view="charts"] {
+  width: var(--col);           /* centered, up to 1000px: narrower than the photo wall and the map */
+  margin: 0 auto;
+  line-height: 1.4;
+}
+
+#charts-swarm, #charts-regroup { padding: 4rem 0 2rem; }
+#charts-swarm { padding-top: 1rem; }   /* the header already leaves room above it */
+section[data-view="charts"] h2 { margin: 0; font-size: var(--t-display); font-weight: 500; letter-spacing: -0.01em; }
+section[data-view="charts"] figure { margin: 0; }
+section[data-view="charts"] h2 + .legend { margin-top: 0.9rem; }   /* a chart with no lede: a little air under the title */
+section[data-view="charts"] figure svg { display: block; width: 100%; height: auto; overflow: visible; }
+section[data-view="charts"] svg text { font-family: inherit; }   /* family only: the label classes set their own sizes */
+
+.legend {
+  display: flex;               /* one row of keys, wraps on narrow screens */
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+  margin-bottom: 1.2rem;
+  font-size: var(--t-label);
+  color: #6f6d68;
+}
+.legend span { display: inline-flex; align-items: center; gap: 0.4em; }
+
+.axis-label { fill: #8d8c88; font-size: var(--t-label); }
+.row-label { fill: #161616; font-size: var(--t-body); }
+.row-label tspan + tspan { fill: #8d8c88; }   /* the second line: what the confederation covers */
+.grid { stroke: #ecebe7; }
+/* sort buttons for the regrouping chart */
+.regroup-buttons { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
+.regroup-buttons button {
+  padding: 0.35rem 0.8rem;
+  border: 1px solid #161616;
+  background: #fff;
+  color: #161616;
+  font: inherit;
+  font-size: var(--t-label);
+  cursor: pointer;
+}
+.regroup-buttons button:hover { background: #f1efea; }
+.regroup-buttons button[aria-pressed="true"] { background: #161616; color: #fff; }
+.regroup-buttons button:focus-visible { outline: 2px solid #161616; outline-offset: 2px; }
+.group-label { fill: #161616; font-size: var(--t-body); }
+.group-count { fill: #8d8c88; font-size: var(--t-label); }
+
+/* a mark (shared.js, drawMarks): a team or a place, as a white ring with its flag, in every chart,
+   the map and the legends. Each chart gives its rings their own line width (--ring-width);
+   Sort them out and the map color their rings by confederation (shared.js, colorByConf) and share a line width. */
+.ring { fill: #fff; stroke: #161616; stroke-width: var(--ring-width); }
+#swarm, #swarm-legend { --ring-width: 1.5px; }
+#regroup, #regroup-legend, #hexmap, #map-legend { --ring-width: 2px; }
+.no-wins .ring { stroke: #dcdad5; stroke-width: 1px; }   /* a team that won no game: grey and thin */
+.no-wins .flag { opacity: 0.35; }
+.chain-dot { fill: #161616; stroke: #fff; stroke-width: 1; }   /* a place that is part of a chain */
+.mark { cursor: default; }
+.mark:hover .ring { stroke-width: 3px; }
+
+/* chart tooltip */
+.tip {
+  position: fixed;
+  z-index: 10;
+  max-width: 16rem;
+  padding: 0.6rem 0.8rem;
+  background: #fff;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.14);
+  font-size: var(--t-label);
+  line-height: 1.4;
+  pointer-events: none;
+}
+.tip[hidden] { display: none; }
+.tip.pinned { pointer-events: auto; box-shadow: 0 2px 14px rgba(0, 0, 0, 0.14), 0 0 0 1px #161616; }   /* kept open: its text can be selected; outlined like .card.pinned */
+.tip b { display: block; font-size: var(--t-body); font-weight: 500; }
+.tip span { color: #8d8c88; }
+.tip ul { margin: 0.4rem 0 0; padding: 0; list-style: none; }
+.tip li { padding: 0.25rem 0; border-top: 1px solid #e6e4df; }
+.tip li span { display: block; font-size: var(--t-small); }
+
+/* ======================================================================
+   phone
+   ====================================================================== */
+
+@media (max-width: 600px) {
+  section[data-view="home"] { align-items: flex-start; padding-top: 3rem; }
+  .statement { grid-template-columns: 1fr; row-gap: 1.5em; }   /* phone: name and dates above the statement */
+  .statement .text { grid-column: 1; }
+  :root { --head: 3.2rem; }        /* the header is just the nav here */
+  html { scroll-snap-type: none; } /* no snapping: it would pull Home up past the title line above it */
+  header { justify-content: flex-start; }
+  .intro h1 {                      /* too long to share a row: it sits above Home and scrolls away */
+    position: static;
+    max-width: none;
+    height: auto;
+    margin: 0;
+    padding: 0.5rem 0 0;
+  }
+
+  /* plates: no hand-made layout yet, so a simple 3-column grid */
+  .cluster {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    align-items: start;
+    width: 100%;
+  }
+  .cluster > time, .cluster > .team { display: none; }   /* phone: the plain grid has no room for the dates and names */
+  .cluster > [data-code] {
+    grid-row: auto;
+    grid-column: auto;
+    margin-top: 0;
+  }
+  .veil { display: none; }
+  #hexmap svg { width: auto; }     /* phone: the map keeps its drawn size and scrolls sideways */
+  .cluster[data-active] .left,
+  .cluster[data-active] .right { filter: none; }   /* no halves on a phone */
+  .cluster[data-active] .card {   /* tap a photo: the card sits at the bottom of the screen */
+    position: fixed;
+    top: auto;
+    bottom: 12px;
+    left: 12px;
+    right: 12px;
+    width: auto;
+    max-height: 50vh;
+    transform: none;
+  }
+
+  /* charts */
+  #charts-swarm, #charts-regroup { padding-top: 2.5rem; }
+  #charts-swarm { padding-top: 1.5rem; }
+  :root { --t-display: 1.45rem; }
+  .columns { grid-template-columns: 1fr; row-gap: 2.5rem; }   /* phone: one column, pieces one after another */
+  .columns > * + * { border-left: none; padding-left: 0; margin-left: 0; }
+  .columns .empty { display: none; }   /* phone: headings, and the name and dates on Home, a size down */
+}
