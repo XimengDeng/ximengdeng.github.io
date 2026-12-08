@@ -70,7 +70,6 @@ header {
 }
 /* the grey line(s) under a chart's or the map's heading; a long one is broken by hand after its first sentence */
 .lede { margin: 0.5rem 0 1.2rem; color: #6f6d68; }
-.load-error { margin: 1rem 0 0; padding: 0.6rem 0.8rem; background: #fbeee9; color: #8a3b22; }
 
 nav { display: flex; gap: 1.2rem; }
 nav a { color: #8d8c88; text-decoration: none; }

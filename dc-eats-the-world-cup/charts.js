@@ -91,17 +91,20 @@ export function drawSwarm(teams) {
   });
   const height = rowTop;
 
-  // role="img": a screen reader reads the label below as the whole chart, instead of every mark
+  // role="img": a screen reader reads the label below as the whole chart, instead of every mark.
+  // Written to be heard, not read: short sentences, no abbreviations, no brackets.
   const found = teams.filter(t => t.places.length).length;
-  const most = teams.filter(t => t.n === MOST_PLACES).length;
   const svg = fig.append("svg")
     .attr("width", width).attr("height", height)
     .attr("viewBox", [0, 0, width, height])
     .attr("role", "img")
-    .attr("aria-label", `Beeswarm chart of all ${teams.length} teams, one flag each, read like a table. `
-      + "Each row is a confederation. The columns run left to right from teams with no wins, "
-      + `to teams that won but where we found no place, then 1 to ${MOST_PLACES} or more places. `
-      + `We found at least one place for ${found} teams, and ${most} teams have ${MOST_PLACES} or more.`);
+    .attr("aria-label", `A chart of all ${teams.length} teams, one flag each. Think of it as a table. `
+      + "Each row is a confederation, like Europe or Asia. The first column is teams that didn't win a game. "
+      + "The second is teams that won, but where we found no place. Then come one, two, up to seven or more places. "
+      + `We found at least one place for ${found} teams. `
+      + "Europe has the most teams, and the most teams with seven or more places. "
+      + "Most Asian teams didn't win a game, six out of nine. "
+      + "Oceania had only one team, New Zealand, and it didn't win.");
 
   // column headings, and a faint guide line from 8px above the first row to 10px from the bottom
   const column = svg.append("g").selectAll("g").data(COLUMNS).join("g")

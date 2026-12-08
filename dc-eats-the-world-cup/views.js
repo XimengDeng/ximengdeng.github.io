@@ -53,15 +53,7 @@ function redrawOnResize(draw) {
 
 // load the data first; only then draw
 async function start() {
-  let data;
-  try {
-    data = await loadData();
-  } catch (error) {
-    console.error(error);
-    document.querySelector(".load-error").hidden = false;
-    return;
-  }
-  const { teams, places } = data;
+  const { teams, places } = await loadData();   // if it fails, the browser logs the error in the console
   setPlatesData(teams);
 
   // each chart's figure id, and how to draw it

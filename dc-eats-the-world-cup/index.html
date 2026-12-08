@@ -18,14 +18,6 @@
       <a href="#digestif">Digestif</a>
     </nav>
   </header>
-  <!-- shown when the data can't load (views.js); a page opened straight from the folder
-       (file://) can't run its modules at all, so the small script below shows it then -->
-  <p class="load-error" hidden>The data didn't load. If you opened index.html straight from the folder,
-    open it through a local server instead (for example VS Code's Live Server).</p>
-  <script>
-    if (location.protocol === "file:") document.querySelector(".load-error").hidden = false;
-  </script>
-
   <main>
 
   <!-- Home and Plates share the title line: it sits in the header row while you are in them and
