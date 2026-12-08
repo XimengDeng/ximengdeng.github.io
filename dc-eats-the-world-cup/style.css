@@ -149,8 +149,6 @@ section[data-view="plates"] {
   padding: 1rem 0 2rem;
 }
 
-/* how to use the wall, top right of the section */
-
 /* ---------- photo cluster: grid ---------- */
 
 .cluster {
@@ -414,7 +412,6 @@ section[data-view="digestif"] {
 .piece h4 { margin: 1.6em 0 0.6em; font-size: var(--t-body); font-weight: 500; }   /* a part within a piece */
 .piece b { font-weight: 500; }   /* the run-in label at the start of a paragraph: "Ivorian." */
 .piece .note { font-size: var(--t-small); }   /* a line at the end of a part, like the link to the guide's pages */
-.piece mark.draft { background: #fbf3d9; color: inherit; }   /* wording still being rewritten */
 .columns .empty { min-height: 10rem; }
 
 /* related projects, after the columns: a thin rule above, like the rules between columns */

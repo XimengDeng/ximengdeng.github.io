@@ -12,7 +12,7 @@ export const CONFS = [
   ["AFC", "Asia"], ["CAF", "Africa"], ["CONCACAF", "N. & Central America"],
   ["CONMEBOL", "South America"], ["OFC", "Oceania"], ["UEFA", "Europe"],
 ];
-export const CONF_COLOR = {
+const CONF_COLOR = {
   AFC: "#d9a441", CAF: "#c0415e", CONCACAF: "#5b7fa6",
   CONMEBOL: "#6f9a6a", OFC: "#9a8fc0", UEFA: "#4a4845",
 };
