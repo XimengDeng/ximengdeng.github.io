@@ -91,9 +91,17 @@ export function drawSwarm(teams) {
   });
   const height = rowTop;
 
+  // role="img": a screen reader reads the label below as the whole chart, instead of every mark
+  const found = teams.filter(t => t.places.length).length;
+  const most = teams.filter(t => t.n === MOST_PLACES).length;
   const svg = fig.append("svg")
     .attr("width", width).attr("height", height)
-    .attr("viewBox", [0, 0, width, height]);
+    .attr("viewBox", [0, 0, width, height])
+    .attr("role", "img")
+    .attr("aria-label", `Beeswarm chart of all ${teams.length} teams, one flag each, read like a table. `
+      + "Each row is a confederation. The columns run left to right from teams with no wins, "
+      + `to teams that won but where we found no place, then 1 to ${MOST_PLACES} or more places. `
+      + `We found at least one place for ${found} teams, and ${most} teams have ${MOST_PLACES} or more.`);
 
   // column headings, and a faint guide line from 8px above the first row to 10px from the bottom
   const column = svg.append("g").selectAll("g").data(COLUMNS).join("g")
@@ -118,6 +126,11 @@ export function drawSwarm(teams) {
 }
 
 // ---------- 2. sort them out ----------
+
+// how each way of sorting is read out by a screen reader, after "sorted" (see the chart's label in sortBy)
+const SORTED = {
+  conf: "by confederation", state: "by location", chain: "by whether they are part of a chain", kind: "by kind of place",
+};
 
 // Each way of sorting: which pile a place belongs to, the order of the piles, and their names
 // (a list of lines, so long names stack instead of running into the next pile).
@@ -195,7 +208,8 @@ export function drawRegroup(places) {
 
   const svg = fig.append("svg")
     .attr("width", width).attr("height", startHeight)
-    .attr("viewBox", [0, 0, width, startHeight]);
+    .attr("viewBox", [0, 0, width, startHeight])
+    .attr("role", "img");   // its label is written by sortBy, as the piles change
   const labels = svg.append("g");
 
   // the ring is the team's confederation color, so every way of sorting still shows the mix of continents
@@ -217,6 +231,9 @@ export function drawRegroup(places) {
     if (phone) svg.attr("height", h).attr("viewBox", [0, 0, width, h]);
     else piles.forEach(p => { p.cy = h - pileGap - tallest; });   // desktop: all piles sit on one baseline
     const { of, label } = GROUPINGS[key];
+    // e.g. "121 places to eat, one flag each, sorted by confederation. UEFA 51, CONMEBOL 20, …"
+    svg.attr("aria-label", `${nodes.length} places to eat, one flag each, sorted ${SORTED[key]}. `
+      + piles.map(p => `${label(p.key)[0]} ${p.n}`).join(", ") + ".");
 
     // inside each pile, grouped twice: first by confederation (a clump of one ring color), then by
     // country within it (a little clump of the same flag). Circle packing places the clumps,

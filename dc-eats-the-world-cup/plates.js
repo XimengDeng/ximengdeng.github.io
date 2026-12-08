@@ -3,6 +3,9 @@
 // Click the same photo, anywhere outside the card, or press Esc to close a kept card.
 // "Our plate" on a card opens the large photo. Each photo has its date on the right and its
 // team's name on the left; the names are added here once the data is in.
+// With a keyboard: Tab to a photo to preview its card, Enter or Space to keep it open and move into
+// it, Esc to close it and go back to the photo. A screen reader hears one line per photo (team, date,
+// place); the dates and names on the wall only repeat that, so they are hidden from it.
 
 import { countLabel } from "./data.js";
 import { plural } from "./shared.js";
@@ -21,6 +24,7 @@ let teamOf = new Map();   // code -> team; empty until views.js hands over the d
 export function setPlatesData(teams) {
   teamOf = new Map(teams.map(team => [team.code, team]));
   addTeamNames();
+  labelPhotos();
 }
 
 // each dated photo gets its team's name in the column left of it (its date is in the column right
@@ -37,7 +41,20 @@ function addTeamNames() {
     name.textContent = team.name;
     name.style.setProperty("--c", Number(at.getPropertyValue("--c")) - 1);
     name.style.setProperty("--y", at.getPropertyValue("--y"));
+    name.setAttribute("aria-hidden", "true");
     photo.before(name);
+  });
+}
+
+// what a screen reader says for each photo: "Ivory Coast, June 17, Spicy Water African Grill".
+// A grey slot without a photo already reads its own text ("Croatia none found")
+function labelPhotos() {
+  document.querySelectorAll(".cluster > img[data-code]").forEach(photo => {
+    const team = teamOf.get(photo.dataset.code);
+    const time = photo.nextElementSibling;
+    if (!team || time?.tagName !== "TIME") return;
+    const date = new Date(time.dateTime).toLocaleDateString("en-US", { month: "long", day: "numeric", timeZone: "UTC" });
+    photo.setAttribute("aria-label", `${team.name}, ${date}, ${photo.alt.replace(/^Dishes from /, "")}`);
   });
 }
 
@@ -81,8 +98,18 @@ function hide() {
 const hideSoon = () => { timer = setTimeout(hide, CLOSE_DELAY); };
 
 function unpin() {
+  const was = pinned, inCard = card.contains(document.activeElement);
   pinned = null;
   hide();
+  if (was && inCard) was.focus();   // back to the photo the card came from
+}
+
+// keep a card open, as a click does; from the keyboard, also move into the card so Tab reaches "Our plate"
+function pin(item, fromKeyboard) {
+  if (pinned === item) return unpin();
+  pinned = item;
+  show(item);
+  if (fromKeyboard && !card.hidden) card.focus();
 }
 
 function openViewer(item) {
@@ -94,14 +121,24 @@ function openViewer(item) {
 
 // ---------- events ----------
 
+// the dates are only read through each photo's label (see labelPhotos)
+document.querySelectorAll(".cluster > time").forEach(time => time.setAttribute("aria-hidden", "true"));
+
 document.querySelectorAll(".cluster [data-code]").forEach(item => {
+  item.tabIndex = 0;   // reachable with Tab, in the order of the HTML
+  item.setAttribute("role", "button");
   item.addEventListener("mouseenter", () => { if (!pinned) show(item); });
   item.addEventListener("mouseleave", hideSoon);
+  item.addEventListener("focus", () => { if (!pinned) show(item); });
+  item.addEventListener("blur", () => { if (!pinned) hideSoon(); });
   item.addEventListener("click", event => {
     event.stopPropagation();
-    if (pinned === item) return unpin();
-    pinned = item;
-    show(item);
+    pin(item, event.detail === 0);   // detail 0: not a mouse click, but VoiceOver's VO+Space; move into the card as Enter does
+  });
+  item.addEventListener("keydown", event => {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    event.preventDefault();   // Space would otherwise scroll the page
+    pin(item, true);
   });
 });
 

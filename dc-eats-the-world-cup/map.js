@@ -140,9 +140,13 @@ export function drawMap(places) {
   const odd = y => ((y % 2) + 2) % 2 === 1;   // also for a negative row (in JS, -3 % 2 is -1)
   const center = ([x, y]) => [(x - x0) * hexW + (odd(y) ? hexW : hexW / 2), (y - y0) * 1.5 * size + size];
 
+  // role="img": a screen reader reads this label as the whole map, instead of every tile and flag
   const svg = fig.append("svg")
     .attr("width", width).attr("height", height)
-    .attr("viewBox", [0, 0, width, height]);
+    .attr("viewBox", [0, 0, width, height])
+    .attr("role", "img")
+    .attr("aria-label", "Hex map of the DC area. Each hexagon is a DC neighborhood or a town in Maryland or Virginia, "
+      + "placed roughly where it is, with one flag for each place.");
 
   svg.append("g").selectAll("text").data(REGIONS).join("text")
     .attr("class", "map-region")

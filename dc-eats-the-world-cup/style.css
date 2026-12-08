@@ -29,7 +29,8 @@ html {
   scroll-snap-type: y proximity;   /* a gentle pull to the top of Home and Plates when you stop near it */
   scroll-padding-top: var(--head);
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+/* for people who turned on "Reduce motion" in their system settings: no gliding, and no pull to a section */
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; scroll-snap-type: none; } }
 
 body {
   margin: 0;
@@ -312,7 +313,8 @@ section[data-view="plates"] {
 .cluster[data-active="right"] .left { filter: grayscale(1); }
 
 /* the photo the card belongs to */
-.cluster .is-active { outline: 2px solid #161616; outline-offset: 1px; }   /* a thin white edge, kept close so it stays clear of the name and date beside the photo */
+.cluster .is-active,
+.cluster > [data-code]:focus-visible { outline: 2px solid #161616; outline-offset: 1px; }   /* a thin white edge, kept close so it stays clear of the name and date beside the photo */
 
 /* a pale sheet over the faded half, so the card stands out */
 .veil {
@@ -342,6 +344,7 @@ section[data-view="plates"] {
 .cluster[data-active="left"]  .card { left: calc(var(--line) + 1.4%); }
 .cluster[data-active="right"] .card { right: calc(100% - var(--line) + 1.4%); }
 .card.pinned { box-shadow: var(--pop-shadow), 0 0 0 1px #161616; }
+.card:focus { outline: none; }   /* Enter on a photo moves focus here; the pinned card's black edge already shows it */
 
 .veil[hidden], .card[hidden] { display: none; }
 
