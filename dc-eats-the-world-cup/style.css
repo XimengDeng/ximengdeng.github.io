@@ -16,7 +16,7 @@
 
   /* The type sizes. Every font-size on the site is one of these six (the dates and team names on
      the photo wall are the one exception: they scale with the wall). Change a size here and it changes everywhere. */
-  --t-display: clamp(1.6rem, 2.8vw, 2.6rem);   /* section headings; the name and dates on Home */
+  --t-display: clamp(1.6rem, 2.8vw, 2.6rem);   /* section headings; the dates on Home */
   --t-lead:    clamp(1.25rem, 2.1vw, 1.95rem); /* the statement on Home */
   --t-title:   1.3rem;     /* a country's name on its card */
   --t-body:    0.9375rem;  /* 15px: everything else by default; chart row and group names; tooltip titles */
@@ -94,7 +94,7 @@ section[data-view="home"] {
   padding: 6vh 0 8vh;
 }
 .statement {
-  display: grid;                /* the name and dates at the page's left edge, the statement in the middle */
+  display: grid;                /* the dates and name at the page's left edge, the statement in the middle */
   grid-template-columns: minmax(max-content, 1.6fr) auto 1fr;   /* more room on the left: the statement sits right of center */
   column-gap: 3vw;
   align-items: start;           /* same size and line height on both sides, so the first lines sit level */
@@ -114,7 +114,7 @@ section[data-view="home"] {
 .statement .text > p { margin-bottom: 1.1em; }    /* the gap after the first paragraph */
 .statement .lines p + p { margin-top: 0.5em; }   /* the second paragraph: three short blocks, close together */
 
-/* the name and dates: one style for both, larger than the statement */
+/* the dates, larger than the statement, and under them the name with its credit, set like the title line */
 .statement .byline {
   display: flex;
   flex-direction: column;
@@ -122,18 +122,22 @@ section[data-view="home"] {
   font-size: var(--t-display);
   line-height: 1.1;
   white-space: nowrap;
-  color: #8d8c88;               /* grey, both lines */
+  color: #8d8c88;               /* grey: the dates */
 }
-/* the credit around the name, small: "Made by" on top, level with the statement's first line;
-   "and Claude" under the name, lined up with its right end. The block is as wide as the name. */
-.statement .byline .who { align-self: flex-start; display: flex; flex-direction: column; gap: 0.3rem; }
-.statement .byline .credit { font-size: var(--t-label); font-weight: 400; line-height: 1.3; }
-.statement .byline .credit:not(.above) { align-self: flex-end; }
-/* on a wide screen the name stays level with the statement's first line and the dates drop
-   to the middle of the statement's height, which is the middle of the screen */
+/* "Made by", the name, and "and Claude": three lines on one left edge, like a label in a gallery,
+   in the same type as the title line (the body's: 15px, black, regular), with no extra space between them.
+   The size is set on the lines, not on .who, so the em in .who's top below is still the dates' size */
+.statement .byline .who { display: flex; flex-direction: column; letter-spacing: normal; color: #161616; }
+.statement .byline .who span { font-size: var(--t-body); font-weight: 400; line-height: 1.3; }
+/* on a wide screen the dates sit at the middle of the statement's height, which is the middle of the
+   screen, and the name block starts 1em under them. The dates are two lines of 1.1em, so they end
+   1.1em below the middle. The name block stays in the flow, moved down with top.
+   min-width: the column stays as wide as the name was in large type (6.07em), so the statement
+   keeps its place on a narrow screen too */
 @media (min-width: 601px) {
-  .statement .byline { position: relative; align-self: stretch; }
+  .statement .byline { position: relative; align-self: stretch; min-width: 6.07em; }
   .statement .byline .when { position: absolute; top: 50%; left: 0; transform: translateY(-50%); }
+  .statement .byline .who { position: relative; top: calc(50% + 1.1em + 1em); }
 }
 
 /* ======================================================================
@@ -412,7 +416,7 @@ section[data-view="digestif"] {
 .piece h4 { margin: 1.6em 0 0.6em; font-size: var(--t-body); font-weight: 500; }   /* a part within a piece */
 .piece b { font-weight: 500; }   /* the run-in label at the start of a paragraph: "Ivorian." */
 .piece .note { font-size: var(--t-small); }   /* a line at the end of a part, like the link to the guide's pages */
-.columns .empty { min-height: 10rem; }
+.columns .empty { min-height: 10rem; }   /* an open slot in the grid of pieces, left blank on purpose */
 
 /* related projects, after the columns: a thin rule above, like the rules between columns */
 .related { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #ecebe7; font-size: var(--t-label); }
@@ -525,8 +529,9 @@ section[data-view="charts"] svg text { font-family: inherit; }   /* family only:
    ====================================================================== */
 
 @media (max-width: 600px) {
+  :root { --t-display: 1.45rem; }   /* headings and the dates on Home, a size down */
   section[data-view="home"] { align-items: flex-start; padding-top: 3rem; }
-  .statement { grid-template-columns: 1fr; row-gap: 1.5em; }   /* phone: name and dates above the statement */
+  .statement { grid-template-columns: 1fr; row-gap: 1.5em; }   /* phone: the dates and name above the statement */
   .statement .text { grid-column: 1; }
   :root { --head: 3.2rem; }        /* the header is just the nav here */
   html { scroll-snap-type: none; } /* no snapping: it would pull Home up past the title line above it */
@@ -553,7 +558,6 @@ section[data-view="charts"] svg text { font-family: inherit; }   /* family only:
     margin-top: 0;
   }
   .veil { display: none; }
-  #hexmap svg { width: auto; }     /* phone: the map keeps its drawn size and scrolls sideways */
   .cluster[data-active] .left,
   .cluster[data-active] .right { filter: none; }   /* no halves on a phone */
   .cluster[data-active] .card {   /* tap a photo: the card sits at the bottom of the screen */
@@ -567,11 +571,13 @@ section[data-view="charts"] svg text { font-family: inherit; }   /* family only:
     transform: none;
   }
 
-  /* charts */
-  #charts-swarm, #charts-regroup { padding-top: 2.5rem; }
+  /* charts and map */
   #charts-swarm { padding-top: 1.5rem; }
-  :root { --t-display: 1.45rem; }
-  .columns { grid-template-columns: 1fr; row-gap: 2.5rem; }   /* phone: one column, pieces one after another */
+  #charts-regroup { padding-top: 2.5rem; }
+  #hexmap svg { width: auto; }     /* the map keeps its drawn size and scrolls sideways */
+
+  /* digestif: one column, pieces one after another */
+  .columns { grid-template-columns: 1fr; row-gap: 2.5rem; }
   .columns > * + * { border-left: none; padding-left: 0; margin-left: 0; }
-  .columns .empty { display: none; }   /* phone: headings, and the name and dates on Home, a size down */
+  .columns .empty { display: none; }
 }
