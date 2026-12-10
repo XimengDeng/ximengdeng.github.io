@@ -306,6 +306,11 @@ section[data-view="plates"] {
 .cluster {
   position: relative;         /* the veil and card are placed inside the cluster */
   --line: 50%;                /* the gap between columns 17 and 18 */
+  /* Column 17, just left of the line, holds both the left photos' dates and the right photos' names,
+     so the faded half really starts a little left of the line: halfway between those dates and those
+     names (12.5px at full width). The grey frame's edge sits there, and the card sits inside the frame. */
+  --divide: -0.96%;           /* the frame's edge, from the line (in % of the wall) */
+  --card-inset: 1.05%;        /* from the frame's edge in to the card */
 }
 
 /* plates.js sets data-active="left" or "right": the side of the photo you're on */
@@ -326,8 +331,8 @@ section[data-view="plates"] {
   border: 1px solid #e2e0db;
   pointer-events: none;       /* photos underneath can still be hovered and clicked */
 }
-.cluster[data-active="left"]  .veil { left: calc(var(--line) + 0.35%); right: -1.5%; }
-.cluster[data-active="right"] .veil { right: calc(100% - var(--line) + 0.35%); left: -1.5%; }
+.cluster[data-active="left"]  .veil { left: calc(var(--line) + var(--divide)); right: -1.5%; }
+.cluster[data-active="right"] .veil { right: calc(100% - var(--line) - var(--divide)); left: -1.5%; }
 
 .card {
   position: absolute;
@@ -342,8 +347,8 @@ section[data-view="plates"] {
   font-size: var(--t-label);
   z-index: 1;
 }
-.cluster[data-active="left"]  .card { left: calc(var(--line) + 1.4%); }
-.cluster[data-active="right"] .card { right: calc(100% - var(--line) + 1.4%); }
+.cluster[data-active="left"]  .card { left: calc(var(--line) + var(--divide) + var(--card-inset)); }
+.cluster[data-active="right"] .card { right: calc(100% - var(--line) - var(--divide) + var(--card-inset)); }
 .card.pinned { box-shadow: var(--pop-shadow), 0 0 0 1px #161616; }
 .card:focus { outline: none; }   /* Enter on a photo moves focus here; the pinned card's black edge already shows it */
 
