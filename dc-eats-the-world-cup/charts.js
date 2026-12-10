@@ -60,7 +60,7 @@ export function drawSwarm(teams) {
   const width = fig.node().clientWidth;
   const phone = width < PHONE_WIDTH;
   const r = phone ? 10 : 15;          // a team's ring
-  const left = phone ? 92 : 190;      // room for the row names: "CONCACAF" on a phone, "N. & Central America" on desktop
+  const left = phone ? 128 : 190;     // room for the row names: "CONMEBOL (6)" on a phone, "N. & Central America" on desktop
   const rowGap = phone ? 18 : 26;     // between two rows
   const headingY = 12;                // where the first line of a column heading sits (its baseline)
   const top = 54;                     // where the first row starts: below a two-line heading
@@ -115,11 +115,13 @@ export function drawSwarm(teams) {
 
   const row = svg.append("g").selectAll("g").data(rows).join("g")
     .attr("transform", d => `translate(0,${d.mid})`);
-  // the confederation, and on desktop what it covers below it in grey. The first line's baseline sits
-  // 4px above the row's middle, so the two lines are centered on it; on a phone the one line's baseline
-  // sits 5px below it, so the letters (about 10px tall) are centered
+  // the confederation and how many of its teams played, as "UEFA (16)", and on desktop what it covers
+  // below it in grey. The first line's baseline sits 4px above the row's middle, so the two lines are
+  // centered on it; on a phone the one line's baseline sits 5px below it, so the letters (about 10px
+  // tall) are centered
+  const rowName = d => `${d.conf} (${d.nodes.length})`;
   writeLines(row.append("text").attr("class", "row-label").attr("y", phone ? 5 : -4),
-    d => (phone ? [d.conf] : [d.conf, d.label]));
+    d => (phone ? [rowName(d)] : [rowName(d), d.label]));
 
   const marks = row.append("g").selectAll("g").data(d => d.nodes).join("g")
     .attr("transform", d => `translate(${d.x},${d.y})`);
