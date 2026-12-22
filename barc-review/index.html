@@ -64,6 +64,7 @@ body.site :is(#exp,[data-hx],[data-ax],[data-addc],[data-we],[data-done]){displa
 .main-note{margin-bottom:14px} .main-note .f{font-size:14px;font-weight:600;color:var(--ink)} .main-note textarea{font-size:16px;font-weight:400;min-height:96px;margin-top:4px;padding:10px 12px} .main-note .val{font-size:16px;font-weight:400;background:var(--card);border-left:3px solid var(--act);padding:10px 14px;margin-top:4px}
 @media(max-width:760px){body{display:block;height:auto}header{flex-wrap:wrap;gap:8px 12px;padding:10px 14px}#prog{order:9;flex:1 0 100%}nav{display:none}main{overflow:visible;padding:14px 14px 20px}aside{border-left:0;border-top:1px solid var(--line);padding-bottom:90px}
 #go{left:0;right:0;padding:8px 10px}#go .meta{display:none}.txt{font-size:19px;padding:14px}#pop{max-width:calc(100vw - 16px)}#toast{width:90%}}
+.txt .grey{background-image:repeating-linear-gradient(90deg,#6b746e 0 5px,transparent 5px 9px);background-size:100% 2px;background-repeat:no-repeat;background-position:0 calc(100% - 2px)}
 </style></head><body>
 <header><strong>BARC review</strong><div id="prog"><span id="n"></span><i><b></b></i><label>Go to <input id="jump" type="number" min="1" placeholder="doc_order" aria-label="Go to doc_order"></label></div><span id="save" role="status"></span>
 <label class="tog"><input type="checkbox" id="zhOn"> Chinese notes</label>
@@ -101,17 +102,19 @@ const tagGone=(t,d)=>d[t.key]==='no'||(t.removed&&!d[t.key]);
 const tagged=(cid,e=E())=>e.tags.some(t=>t.cid===cid&&!t.removed);
 const likely=(c,e)=>c.about==='yes'&&c.concepts.some(x=>!tagged(x.cid,e?.tags?e:E()));
 function paint(e){
-  const s=st(e.id),d=s.dec||{},n=e.text.length,bg=Array(n).fill(null),un=Array(n).fill(null);
+  const s=st(e.id),d=s.dec||{},n=e.text.length,bg=Array(n).fill(null),un=Array(n).fill(null),gy=Array(n).fill(null);
   const put=(arr,sp,v)=>sp.forEach(([a,b])=>{for(let i=a;i<b;i++)arr[i]=v});
   for(const c of ['annotator','broader','remove'])if(!hide.has(c))e.tags.filter(t=>tagCat(t)===c).forEach(t=>put(bg,t.spans,{cat:c,k:t.key,gone:tagGone(t,d)&&!t.replacedBy}));
   if(!hide.has('add'))e.cands.forEach(c=>{const v=c.concepts.map(x=>d[c.key+'#'+x.cid]);
     if(v.includes('yes')){put(un,c.spans,{k:c.key,yes:1});c.spans.forEach(([a,b])=>{for(let i=a;i<b;i++)bg[i]??={cat:'add',k:c.key}})}
-    else if(v.includes('unsure')||likely(c)&&!v.every(x=>x==='no'))c.spans.forEach(([a,b])=>{for(let i=a;i<b;i++)if(!un[i]?.yes)un[i]={k:c.key}})});
+    else if(v.includes('unsure')||(likely(c)||c.about==='unsure'&&c.concepts.some(x=>!tagged(x.cid,e)))&&!v.every(x=>x==='no')){
+      const grey=c.about==='unsure';  // Claude's unsure ones get their own line, above the yellow one
+      c.spans.forEach(([a,b])=>{for(let i=a;i<b;i++)if(grey)gy[i]={k:c.key};else if(!un[i]?.yes)un[i]={k:c.key}})}});
   (s.hl||[]).filter(h=>h.cat!=='zh').forEach(h=>{if(!hide.has(h.cat))put(bg,[[h.s,h.e]],{cat:h.cat,k:'hl:'+h.id})});
   const gl=Array(n).fill(null);(s.hl||[]).filter(h=>h.cat==='zh').forEach(h=>{for(let i=h.s;i<h.e;i++)gl[i]=h});
-  let out='',a=0;const id=i=>(gl[i]?.id||'')+'|'+(bg[i]?bg[i].cat+bg[i].k:'')+'|'+(un[i]?un[i].k+!!un[i].yes:'');
-  for(let b=1;b<=n;b++)if(b===n||id(b)!==id(a)){const g=bg[a],u=un[a],z=gl[a],k=z?'hl:'+z.id:(g||u)?.k;
-    out+=`<span data-s="${a}" ${k?`data-k="${esc(k)}"`:''} class="${g?g.cat+(g.gone?' gone':''):''}${u?u.yes?' cand took':' cand':''}${z?' gloss':''}">${esc(e.text.slice(a,b))}</span>`;a=b}
+  let out='',a=0;const id=i=>(gl[i]?.id||'')+'|'+(bg[i]?bg[i].cat+bg[i].k:'')+'|'+(un[i]?un[i].k+!!un[i].yes:'')+'|'+(gy[i]?.k||'');
+  for(let b=1;b<=n;b++)if(b===n||id(b)!==id(a)){const g=bg[a],u=un[a],z=gl[a],k=z?'hl:'+z.id:(g||u||gy[a])?.k;
+    out+=`<span data-s="${a}" ${k?`data-k="${esc(k)}"`:''} class="${g?g.cat+(g.gone?' gone':''):''}${u?u.yes?' cand took':' cand':''}${gy[a]?' grey':''}${z?' gloss':''}">${esc(e.text.slice(a,b))}</span>`;a=b}
   return out}
 
 /* ---------- rows ---------- */
@@ -143,7 +146,7 @@ function render(){
   $('#entry').innerHTML=`<div class="meta">${e.id}, doc_order ${e.order}${SITE?s.done?', reviewed':', not reviewed yet':''}</div><div class="txt" id="txt" lang="en">${paint(e)}</div>
   ${!SITE||s.en?`<div class="main-note">${field('en','en',s.en,'Notes')}</div>`:''}
   <div class="note zh sent">${field('zh','zh',s.zh??z.zh,'Chinese translation of the sentence'+(s.zh==null&&z.zh?' (Claude draft)':''))}${field('zhNote','zh',s.zhNote??z.zhNote,'Chinese explanation'+(s.zhNote==null&&z.zhNote?' (Claude draft)':''))}</div>${words(e)}
-  <div class="legend">${Object.entries(CATS).map(([k,l])=>`<label><input type="checkbox" data-h="${k}" ${hide.has(k)?'':'checked'}><span class="chip ${k}">${l}</span></label>`).join('')}<span>Dashed yellow line: suggestion not decided yet. Solid yellow line: suggestion you accepted. ${SITE?'Select any words to quote them in a comment.':'Select any words to colour them.'}</span></div>
+  <div class="legend">${Object.entries(CATS).map(([k,l])=>`<label><input type="checkbox" data-h="${k}" ${hide.has(k)?'':'checked'}><span class="chip ${k}">${l}</span></label>`).join('')}<span>Dashed yellow line: suggestion not decided yet. Dashed grey line: Claude is unsure. Solid yellow line: suggestion you accepted. ${SITE?'Select any words to quote them in a comment.':'Select any words to colour them.'}</span></div>
   ${s.hl?.length?`<h2>My highlights</h2>`+s.hl.map(h=>`<div class="row ${h.cat==='zh'?'zh':''}" data-r="hl:${h.id}"><div class="line">${SITE?`<span class="chip ${h.cat}">${h.cat==='zh'?'Chinese only':CATS[h.cat]}</span>`:`<select data-hc="${h.id}" class="${h.cat}" aria-label="Colour">${h.cat==='zh'?'<option value="zh" selected>Chinese only</option>':''}${Object.entries(CATS).map(([k,l])=>`<option value="${k}" ${k===h.cat?'selected':''}>${l}</option>`).join('')}</select>`}<span class="q">“${esc(e.text.slice(h.s,h.e))}”</span><span class="sp"></span><button class="nb" data-look="${esc(e.text.slice(h.s,h.e))}">Look up in NALT</button><button class="nb" data-hx="${h.id}">Remove highlight</button></div>${h.cat==='zh'?field('hl:'+h.id,'zh',h.zh,'Chinese translation or explanation'):h.en||h.zh?pair('hl:'+h.id,h):''}</div>`).join(''):''}
   <h2>Current tags <small>${e.tags.length}</small></h2>${e.tags.map(t=>tagRow(t,e)).join('')||'<div class="why">This entry has no tags</div>'}
   ${s.added?.length?`<h2>Tags I added</h2>`+s.added.map(a=>`<div class="row" data-r="mine:${a.cid}"><div class="line"><span class="chip mine">Added by me</span>${name(a)}<span class="sp"></span><button class="nb" data-ax="${a.cid}">Remove</button></div>${noteOf('mine:'+a.cid)}</div>`).join(''):''}
