@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BARC review</title>
+<meta name="giscus:backlink" content="">
+<style>
+:root{color-scheme:light;--ink:#1d2521;--soft:#5b665f;--line:#dbe0dc;--bg:#f4f6f4;--card:#fff;--act:#1f5f46;
+--annotator:#cfe3ff;--broader:#c6efcb;--remove:#ffc9c2;--add:#ffe79a;--mine:#e0cfff;--unsure:#d5d5d5}
+*{box-sizing:border-box}
+body{margin:0;height:100vh;display:grid;grid-template:auto 1fr/210px minmax(0,1fr) 330px;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,"PingFang SC",sans-serif}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:3px 10px}
+button:hover{border-color:var(--act)} :focus-visible{outline:2px solid var(--act);outline-offset:1px}
+.pri{background:var(--act);color:#fff;border-color:var(--act)}
+header{grid-column:1/-1;background:var(--card);border-bottom:1px solid var(--line);padding:10px 18px;display:flex;gap:16px;align-items:center}
+#prog{flex:1;display:flex;align-items:center;gap:10px;color:var(--soft)} #prog i{flex:0 1 160px;height:6px;border-radius:3px;background:var(--line);overflow:hidden} #prog i b{display:block;height:100%;background:var(--act)} #prog span,#prog label{white-space:nowrap} #jump{width:112px;font:inherit;padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:inherit}
+#save{font-size:13px;color:var(--soft);white-space:nowrap} #save.bad{background:#b3261e;color:#fff;padding:4px 10px;border-radius:6px;white-space:normal}
+#exp{position:relative} #exp div{position:absolute;right:0;top:36px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px;width:270px;display:none;z-index:9;box-shadow:0 6px 20px #0002}
+#exp.open div{display:grid;gap:6px} #exp div button{text-align:left}
+nav{overflow:auto;border-right:1px solid var(--line);padding:8px}
+nav button{display:block;width:100%;text-align:left;border:0;background:none;font-size:13px;padding:5px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--soft)}
+nav button.on{background:var(--card);color:var(--ink);box-shadow:0 0 0 1px var(--line)} nav .ok{color:var(--act);font-weight:700}
+main{overflow:auto;padding:20px 28px 120px} main>*{max-width:860px;margin-left:auto;margin-right:auto}
+.meta{color:var(--soft);font-size:13px}
+.txt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;font:21px/2 Georgia,"Times New Roman",serif;margin-top:6px;margin-bottom:10px;overflow-wrap:anywhere}
+.txt span{padding:3px 0;cursor:text} .txt span[data-k]{cursor:pointer}
+.txt .cand{border-bottom:2px dashed #d9a400} .txt .took{border-bottom:4px solid #d9a400} .txt .flash,.row.flash{outline:2px solid var(--ink);outline-offset:1px}
+.txt ::selection{background:#1f5f4644}
+.annotator{background:var(--annotator)}.broader{background:var(--broader)}.remove{background:var(--remove)}.add{background:var(--add)}.mine{background:var(--mine)}.unsure{background:var(--unsure)}
+.gone .name{text-decoration:line-through!important;text-decoration-color:currentColor!important}
+.gone{text-decoration:line-through;text-decoration-thickness:2px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px;color:var(--soft);align-items:center}
+.legend label{display:flex;gap:5px;align-items:center;cursor:pointer} .chip{padding:1px 7px;border-radius:4px;color:var(--ink)}
+h2{font-size:15px;margin-top:26px;margin-bottom:6px} h2 small{font-weight:400;color:var(--soft)}
+.row{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin-bottom:6px}
+.line{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.line .name{border:0;background:none;padding:0;font-weight:600;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;text-align:left}
+.line .sp{flex:1} .why{font-size:13px;color:var(--soft);margin-top:3px} .q{font:15px Georgia,serif}
+.dec{display:flex} .dec button{border-radius:0;font-size:13px;padding:2px 9px;margin-left:-1px} .dec button:first-child{border-radius:6px 0 0 6px}.dec button:last-child{border-radius:0 6px 6px 0}
+.dec .yes{background:#1f5f46;color:#fff}.dec .no{background:#a3362b;color:#fff}.dec .uns{background:#666;color:#fff}
+.nb{font-size:13px;padding:2px 8px}
+.note{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.f{display:block;font-size:12px;color:var(--soft)} textarea{width:100%;display:block;border:1px solid var(--line);border-radius:6px;padding:6px 8px;resize:vertical;min-height:38px;font-size:14px;line-height:1.5;background:var(--card);color:var(--ink);field-sizing:content}
+.zh textarea{background:#fbf7ec;border-style:dashed;border-color:#cdbd8d}
+.warn{color:#a3362b;font-weight:600}
+#go{position:fixed;bottom:0;left:210px;right:330px;background:var(--card);border-top:1px solid var(--line);padding:10px 28px;display:flex;gap:10px;justify-content:center;align-items:center}
+#go kbd,.legend kbd{font:12px ui-monospace,monospace;border:1px solid var(--line);border-radius:4px;padding:0 4px}
+aside{overflow:auto;border-left:1px solid var(--line);background:var(--card);padding:14px 16px;font-size:14px}
+aside input{width:100%;border:1px solid var(--line);border-radius:6px;padding:6px 9px;background:var(--card)}
+aside h3{margin:12px 0 2px;font-size:17px} aside h4{margin:14px 0 4px;font-size:13px;color:var(--soft)}
+.lk{border:0;background:none;padding:0;color:var(--act);text-align:left} .lk:hover{text-decoration:underline}
+.path{margin:0 0 6px} .many{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+#pop{position:fixed;display:none;background:var(--card);border:1px solid var(--ink);border-radius:8px;padding:6px;gap:5px;flex-wrap:wrap;width:330px;z-index:20;box-shadow:0 8px 24px #0003}
+#pop button{color:var(--ink);font-size:13px;border-color:transparent;text-align:left} #pop button:hover{border-color:var(--ink)}
+@media(max-width:1050px){body{grid-template-columns:150px minmax(0,1fr) 250px}#go{left:150px;right:250px}.note{grid-template-columns:1fr}main{padding-left:14px;padding-right:14px}}
+.tog{font-size:13px;display:flex;gap:5px;align-items:center;white-space:nowrap;cursor:pointer}
+.sent{margin-top:0;margin-bottom:12px} .txt .gloss{text-decoration:underline dotted #8a6d1d 2px;text-underline-offset:5px}
+body.nozh .zh,body.nozh #pop .zhb{display:none} body.nozh .txt .gloss{text-decoration:none} body.nozh .note{grid-template-columns:1fr}
+.zhb{background:#fbf7ec;border:1px dashed #cdbd8d!important}
+.words{background:#fbf7ec;border:1px dashed #cdbd8d;border-radius:8px;padding:6px 12px;margin-bottom:12px} .words .line{padding:3px 0;flex-wrap:nowrap;align-items:baseline} .words .q{flex:0 0 30%;font-weight:600}
+.val{font-size:14px;white-space:pre-wrap;color:var(--ink)} .zh .val{background:#fbf7ec;border-radius:6px;padding:4px 8px}
+.res{font-size:13px;font-weight:600} .res.open{font-weight:400;color:var(--soft)}
+#cm{margin-top:28px} #toast{position:fixed;bottom:70px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:8px 14px;border-radius:8px;font-size:14px;z-index:30} #toast:empty{display:none}
+body.site :is(#exp,[data-hx],[data-ax],[data-addc],[data-we],[data-done]){display:none}
+.main-note{margin-bottom:14px} .main-note .f{font-size:14px;font-weight:600;color:var(--ink)} .main-note textarea{font-size:16px;font-weight:400;min-height:96px;margin-top:4px;padding:10px 12px} .main-note .val{font-size:16px;font-weight:400;background:var(--card);border-left:3px solid var(--act);padding:10px 14px;margin-top:4px}
+@media(max-width:760px){body{display:block;height:auto}header{flex-wrap:wrap;gap:8px 12px;padding:10px 14px}#prog{order:9;flex:1 0 100%}nav{display:none}main{overflow:visible;padding:14px 14px 20px}aside{border-left:0;border-top:1px solid var(--line);padding-bottom:90px}
+#go{left:0;right:0;padding:8px 10px}#go .meta{display:none}.txt{font-size:19px;padding:14px}#pop{max-width:calc(100vw - 16px)}#toast{width:90%}}
+</style></head><body>
+<header><strong>BARC review</strong><div id="prog"><span id="n"></span><i><b></b></i><label>Go to <input id="jump" type="number" min="1" placeholder="doc_order" aria-label="Go to doc_order"></label></div><span id="save" role="status"></span>
+<label class="tog"><input type="checkbox" id="zhOn"> Chinese notes</label>
+<button id="pub" hidden>Publish</button>
+<div id="exp"><button>Export</button><div>
+<button data-d="0">All finished entries, for the team (English only)</button><button data-d="0" data-p="1">All finished entries, with Chinese</button></div></div></header>
+<nav id="nav" aria-label="Entries"></nav><main id="main"><div id="entry"></div><section id="cm"><h2>Comments <small><a id="allcm" target="_blank" rel="noopener" hidden>All comments on GitHub ↗</a></small></h2><p id="cmnote" class="why"></p><div class="giscus"></div></section></main>
+<aside><input id="q" type="search" placeholder="Search NALT concepts" aria-label="Search NALT concepts"><div id="nalt"></div></aside>
+<div id="go"></div><div id="pop"></div><div id="toast" role="status"></div>
+<script>window.BARC_SITE=true</script>
+<script>
+const SITE=!!window.BARC_SITE;let G=null;
+const CATS={annotator:'NALT Annotator',broader:'Broader term',remove:'Claude: remove / replace',add:'Claude: add',mine:'Added by me',unsure:'Uncertain'};
+const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let Z={},D,S,cur,hide=new Set(),dirty=new Set(),busy=false,failed=false,pend=null,naltId=null;
+const st=id=>S[id]??={}, E=()=>D.entries.find(e=>e.id===cur), doneN=()=>D.entries.filter(e=>S[e.id]?.done).length;
+
+/* ---------- saving ---------- */
+let timer;
+function changed(id=cur){if(SITE)return;dirty.add(id);status();clearTimeout(timer);timer=setTimeout(flush,400)}
+function status(m){if(SITE&&!m)return;const e=$('#save');e.className=failed?'bad':'';e.textContent=m||(failed?'Not saved! Double-click start.command again and keep this page open':dirty.size||busy?'Saving…':'Saved')}
+async function flush(){
+  if(busy||!dirty.size)return;busy=true;const id=[...dirty][0];dirty.delete(id);
+  try{const r=await fetch('/api/save',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,state:st(id)})});
+    if(r.status===409){busy=false;failed=true;$('#save').className='bad';$('#save').textContent=id+' was changed in another tab. Copy your unsaved text here, then reload the page';dirty.add(id);return}
+    if(!r.ok)throw 0;st(id).rev=(await r.json()).rev;failed=false}
+  catch{dirty.add(id);failed=true;clearTimeout(timer);timer=setTimeout(flush,3000)}
+  busy=false;status();if(dirty.size&&!failed)flush()}
+addEventListener('beforeunload',e=>{if(dirty.size||busy){flush();e.preventDefault()}});
+
+/* ---------- text with colours ---------- */
+const better=(t,b)=>`better:${t.cid}:${b.cid}`;
+const tagCat=t=>t.problem||t.removed||t.src==='claudefix'?'remove':t.src;
+const tagGone=(t,d)=>d[t.key]==='no'||(t.removed&&!d[t.key]);
+const tagged=(cid,e=E())=>e.tags.some(t=>t.cid===cid&&!t.removed);
+const likely=(c,e)=>c.about==='yes'&&c.concepts.some(x=>!tagged(x.cid,e?.tags?e:E()));
+function paint(e){
+  const s=st(e.id),d=s.dec||{},n=e.text.length,bg=Array(n).fill(null),un=Array(n).fill(null);
+  const put=(arr,sp,v)=>sp.forEach(([a,b])=>{for(let i=a;i<b;i++)arr[i]=v});
+  for(const c of ['annotator','broader','remove'])if(!hide.has(c))e.tags.filter(t=>tagCat(t)===c).forEach(t=>put(bg,t.spans,{cat:c,k:t.key,gone:tagGone(t,d)&&!t.replacedBy}));
+  if(!hide.has('add'))e.cands.forEach(c=>{const v=c.concepts.map(x=>d[c.key+'#'+x.cid]);
+    if(v.includes('yes')){put(un,c.spans,{k:c.key,yes:1});c.spans.forEach(([a,b])=>{for(let i=a;i<b;i++)bg[i]??={cat:'add',k:c.key}})}
+    else if(v.includes('unsure')||likely(c)&&!v.every(x=>x==='no'))c.spans.forEach(([a,b])=>{for(let i=a;i<b;i++)if(!un[i]?.yes)un[i]={k:c.key}})});
+  (s.hl||[]).filter(h=>h.cat!=='zh').forEach(h=>{if(!hide.has(h.cat))put(bg,[[h.s,h.e]],{cat:h.cat,k:'hl:'+h.id})});
+  const gl=Array(n).fill(null);(s.hl||[]).filter(h=>h.cat==='zh').forEach(h=>{for(let i=h.s;i<h.e;i++)gl[i]=h});
+  let out='',a=0;const id=i=>(gl[i]?.id||'')+'|'+(bg[i]?bg[i].cat+bg[i].k:'')+'|'+(un[i]?un[i].k+!!un[i].yes:'');
+  for(let b=1;b<=n;b++)if(b===n||id(b)!==id(a)){const g=bg[a],u=un[a],z=gl[a],k=z?'hl:'+z.id:(g||u)?.k;
+    out+=`<span data-s="${a}" ${k?`data-k="${esc(k)}"`:''} class="${g?g.cat+(g.gone?' gone':''):''}${u?u.yes?' cand took':' cand':''}${z?' gloss':''}">${esc(e.text.slice(a,b))}</span>`;a=b}
+  return out}
+
+/* ---------- rows ---------- */
+const decBtns=(k,labels)=>{const v=(st(cur).dec||{})[k];if(SITE)return `<span class="res ${v?'':'open'}">${v==='yes'?labels[0]:v==='no'?labels[1]:v==='unsure'?'Uncertain':'Not reviewed yet'}</span>`;return `<span class="dec">${[['yes',labels[0],'yes'],['no',labels[1],'no'],['unsure','Uncertain','uns']].map(([x,l,c])=>`<button data-dec="${esc(k)}" data-v="${x}" class="${v===x?c:''}" aria-pressed="${v===x}">${l}</button>`).join('')}</span>`};
+const field=(k,lang,val,label)=>SITE?(val?`<div class="f ${lang==='en'?'':'zh'}">${label}<div class="val">${esc(val)}</div></div>`:''):`<label class="f ${lang==='en'?'':'zh'}">${label}<textarea data-n="${esc(k)}" data-l="${lang}" rows="1">${esc(val)}</textarea></label>`;
+const pair=(k,n)=>`<div class="note">${field(k,'en',n.en,'Note for the team')}${field(k,'zh',n.zh,'Chinese translation or explanation')}</div>`;
+// All notes go in the entry's Notes box; a note already written on one item stays visible.
+function noteOf(k){const n=(st(cur).notes||{})[k]||{};return n.en||n.zh?pair(k,n):''}
+const name=c=>`<button class="name" data-c="${c.cid}">${esc(c.label)}</button>`;
+function tagRow(t,e){const d=st(cur).dec||{},p=t.problem;
+  const have=b=>tagged(b.cid);
+  return `<div class="row" data-r="${t.key}"><div class="line"><span class="chip ${tagCat(t)}">${t.src==='claudefix'?'Claude: replacement':t.src==='broader'?'Broader term':'NALT Annotator'}</span><span class="${tagGone(t,d)?'gone':''}">${name(t)}</span><span class="q">“${esc(t.spans.map(([a,b])=>e.text.slice(a,b)).join(' … '))}”</span><span class="sp"></span>${decBtns(t.key,['Keep','Remove'])}</div>
+  ${t.removed?`<div class="why">Already ${t.replacedBy?`replaced by <b>${esc(t.replacedBy.label)}</b>`:'removed'} in v1. Choose Keep if you disagree with that change.</div>`:''}${t.replaces?`<div class="why">Replaced <b>${esc(t.replaces)}</b> in v1.</div>`:''}
+  ${p?`<div class="why"><b>Claude: ${p.sure==='wrong'?'wrong':'doubtful'}</b> (${esc(p.kind)}): ${esc(p.why)}</div>${p.better.filter(b=>!have(b)).map(b=>`<div class="line" style="margin-top:6px"><span class="chip remove">Suggested instead</span>${name(b)}<span class="sp"></span>${decBtns(better(t,b),['Add',"Don't add"])}</div>`).join('')}`:''}
+  ${noteOf(t.key)}</div>`}
+function candRow(c){const d=st(cur).dec||{};
+  return `<div class="row" data-r="${esc(c.key)}"><div class="line"><span class="chip add">${{yes:'Claude: add',unsure:'Claude: unsure',no:'Claude: do not add'}[c.about]}</span><span class="q">“${esc(c.phrase)}”</span><span class="sp"></span></div>
+  ${(c.concepts.length?c.concepts:[]).map(x=>`<div class="line" style="margin-top:5px">${name(x)}<span class="sp"></span>${tagged(x.cid)?'<span class="meta">Already a tag in v1</span>':decBtns(c.key+'#'+x.cid,['Add',"Don't add"])}</div>`).join('')||'<div class="why">No NALT concept found</div>'}
+  <div class="why">${esc(c.reason)}${c.redundant?` <b>${esc(c.redundant)}</b>`:''}</div>${noteOf(c.key)}</div>`}
+const count=l=>l.reduce((n,c)=>n+Math.max(1,c.concepts.length),0);
+const place=(e,w)=>{const a=e.text.indexOf(w);return [a,a+w.length]};
+function words(e){const l=(Z[e.id]?.words||[]).map((w,i)=>[w,i,place(e,w[0])]).filter(([,,[a,b]])=>!(st(e.id).hl||[]).some(h=>h.cat==='zh'&&h.s===a&&h.e===b));
+  return l.length?`<div class="zh words"><div class="f">Words and phrases in Chinese (Claude draft)</div>${l.map(([w,i])=>`<div class="line"><span class="q">${esc(w[0])}</span><span>${esc(w[1])}</span><span class="sp"></span><button class="nb" data-we="${i}">Edit</button></div>`).join('')}</div>`:''}
+function render(){
+  const e=E(),s=st(cur),z=Z[cur]||{},n=doneN(),all=D.entries.length;
+  $('#n').textContent=`${n} of ${all} finished`;$('#prog i b').style.width=n/all*100+'%';
+  $('#nav').innerHTML=D.entries.map(x=>`<button data-e="${x.id}" class="${x===e?'on':''}"><span class="ok">${S[x.id]?.done?'✓':'&emsp;'}</span> ${x.order}. ${esc(x.text)}</button>`).join('');
+  const lk=e.cands.filter(likely),open=c=>c.concepts.some(x=>!tagged(x.cid)),unsure=e.cands.filter(c=>c.about==='unsure'&&open(c)),no=e.cands.filter(c=>c.about==='no'&&open(c)),rest=e.cands.filter(c=>!open(c));
+  $('#entry').innerHTML=`<div class="meta">${e.id}, doc_order ${e.order}${SITE?s.done?', reviewed':', not reviewed yet':''}</div><div class="txt" id="txt" lang="en">${paint(e)}</div>
+  ${!SITE||s.en?`<div class="main-note">${field('en','en',s.en,'Notes')}</div>`:''}
+  <div class="note zh sent">${field('zh','zh',s.zh??z.zh,'Chinese translation of the sentence'+(s.zh==null&&z.zh?' (Claude draft)':''))}${field('zhNote','zh',s.zhNote??z.zhNote,'Chinese explanation'+(s.zhNote==null&&z.zhNote?' (Claude draft)':''))}</div>${words(e)}
+  <div class="legend">${Object.entries(CATS).map(([k,l])=>`<label><input type="checkbox" data-h="${k}" ${hide.has(k)?'':'checked'}><span class="chip ${k}">${l}</span></label>`).join('')}<span>Dashed yellow line: suggestion not decided yet. Solid yellow line: suggestion you accepted. ${SITE?'Select any words to quote them in a comment.':'Select any words to colour them.'}</span></div>
+  ${s.hl?.length?`<h2>My highlights</h2>`+s.hl.map(h=>`<div class="row ${h.cat==='zh'?'zh':''}" data-r="hl:${h.id}"><div class="line">${SITE?`<span class="chip ${h.cat}">${h.cat==='zh'?'Chinese only':CATS[h.cat]}</span>`:`<select data-hc="${h.id}" class="${h.cat}" aria-label="Colour">${h.cat==='zh'?'<option value="zh" selected>Chinese only</option>':''}${Object.entries(CATS).map(([k,l])=>`<option value="${k}" ${k===h.cat?'selected':''}>${l}</option>`).join('')}</select>`}<span class="q">“${esc(e.text.slice(h.s,h.e))}”</span><span class="sp"></span><button class="nb" data-look="${esc(e.text.slice(h.s,h.e))}">Look up in NALT</button><button class="nb" data-hx="${h.id}">Remove highlight</button></div>${h.cat==='zh'?field('hl:'+h.id,'zh',h.zh,'Chinese translation or explanation'):h.en||h.zh?pair('hl:'+h.id,h):''}</div>`).join(''):''}
+  <h2>Current tags <small>${e.tags.length}</small></h2>${e.tags.map(t=>tagRow(t,e)).join('')||'<div class="why">This entry has no tags</div>'}
+  ${s.added?.length?`<h2>Tags I added</h2>`+s.added.map(a=>`<div class="row" data-r="mine:${a.cid}"><div class="line"><span class="chip mine">Added by me</span>${name(a)}<span class="sp"></span><button class="nb" data-ax="${a.cid}">Remove</button></div>${noteOf('mine:'+a.cid)}</div>`).join(''):''}
+  <h2>Claude suggests adding <small>${count(lk)}</small></h2>${lk.map(candRow).join('')||'<div class="why">None</div>'}
+${[['Claude is unsure',unsure],['Claude does not recommend',no],['Not in NALT, or already a tag in v1',rest]].map(([t,l])=>l.length?`<h2>${t} <small>${count(l)}</small></h2>${l.map(candRow).join('')}`:'').join('')}`;
+  $('#go').innerHTML=`<button data-step="-1" ${e.order===1?'disabled':''}>Previous</button><button class="pri" data-done="1">${s.done?'Mark as not finished':'Finish and go to next'}</button><button data-step="1" ${e.order===D.entries.length?'disabled':''}>Next</button><span class="meta"><kbd>←</kbd> <kbd>→</kbd> to move</span>`}
+function go(id){cur=id;closePop();render();$('#main').scrollTop=0;if(innerWidth<=760)scrollTo(0,0);$('#nav .on')?.scrollIntoView({block:'nearest'});history.replaceState(0,'','#'+id);sessionStorage.entry=id;comments()}
+/* ---------- comments: one GitHub discussion per entry, shown by giscus ---------- */
+let cmTimer;
+function comments(){if(!G?.categoryId)return;clearTimeout(cmTimer);cmTimer=setTimeout(()=>{const f=$('iframe.giscus-frame'),back=G.siteUrl+'#'+cur;
+  if(f){f.contentWindow.postMessage({giscus:{setConfig:{term:cur,backLink:back,description:E().text}}},'https://giscus.app');return}
+  if($('#cm script'))return;$('meta[name="giscus:backlink"]').content=back;const s=document.createElement('script');s.src='https://giscus.app/client.js';s.async=true;s.crossOrigin='anonymous';
+  Object.assign(s.dataset,{repo:G.repo,repoId:G.repoId,category:G.category,categoryId:G.categoryId,mapping:'specific',term:cur,strict:'1',reactionsEnabled:'1',emitMetadata:'0',inputPosition:'top',theme:'light',lang:'en'});
+  const term=cur;s.onload=()=>{const f=$('iframe.giscus-frame');if(f)f.addEventListener('load',()=>{if(cur!==term)comments()})};$('#cm').append(s)},250)}
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!==cur&&D.entries.some(e=>e.id===h))go(h)});
+let tt;function toast(m){$('#toast').textContent=m;clearTimeout(tt);tt=setTimeout(()=>$('#toast').textContent='',4000)}
+async function saved(){clearTimeout(timer);while(busy)await new Promise(r=>setTimeout(r,50));while(dirty.size&&!failed)await flush();return !failed&&!dirty.size}
+async function publish(){if(!confirm('Update the public website with your current decisions and notes, Chinese included? Anyone can see it.'))return;if(!await saved())return alert('Some changes are not saved yet, so nothing was published.');
+  $('#pub').disabled=true;$('#pub').textContent='Publishing…';let r;try{r=await(await fetch('/api/publish',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'})).json()}catch{r={error:'The tool did not answer. Is the terminal window still open?'}}
+  $('#pub').disabled=false;$('#pub').textContent='Publish';alert(r.error||r.message)}
+function step(n){const x=D.entries[D.entries.indexOf(E())+n];if(x)go(x.id)}
+// You continue at the first entry not finished yet; website visitors start at the top.
+function start(){go(((!SITE&&D.entries.find(e=>!S[e.id]?.done))||D.entries[0]).id)}
+$('#jump').onchange=ev=>{const e=D.entries.find(x=>x.order===+ev.target.value);if(e){go(e.id);ev.target.value='';ev.target.blur()}else ev.target.select()};
+function redraw(k){render();if(k){const r=[...document.querySelectorAll('[data-r]')].find(x=>x.dataset.r===k);r?.querySelector('textarea')?.focus({preventScroll:false})}}
+
+/* ---------- clicks ---------- */
+document.addEventListener('click',async ev=>{
+  const t=ev.target.closest('button,[data-k]');if(!ev.target.closest('#exp'))$('#exp').classList.remove('open');if(!t)return;const d=t.dataset,s=st(cur);
+  if(t.parentNode.id==='exp')return $('#exp').classList.toggle('open');
+  if(d.d!==undefined)return doExport(!!d.p);
+  if(d.e)return go(d.e);
+  if(d.step)return step(+d.step);
+  if(d.done){s.done=!s.done;changed();if(s.done&&E().order<D.entries.length)step(1);else render();return}
+  if(d.dec){s.dec??={};if(s.dec[d.dec]===d.v)delete s.dec[d.dec];else s.dec[d.dec]=d.v;changed();const y=$('#main').scrollTop;render();$('#main').scrollTop=y;[...document.querySelectorAll('[data-dec]')].find(b=>b.dataset.dec===d.dec&&b.dataset.v===d.v)?.focus({preventScroll:true});return}
+  if(d.we){const w=Z[cur].words[+d.we],[a,b]=place(E(),w[0]),h={id:Date.now().toString(36),s:a,e:b,cat:'zh',en:'',zh:w[1]};(s.hl??=[]).push(h);changed();return redraw('hl:'+h.id)}
+  if(d.quote){closePop();let ok=true;try{await navigator.clipboard.writeText('> '+d.quote+'\n\n')}catch{ok=false}$('#cm').scrollIntoView({behavior:'smooth'});return toast(ok?'Quote copied. Paste it into the comment box.':'Could not copy. Type the words in your comment.')}
+  if(t.id==='pub')return publish();
+  if(d.c)return look(d.c);
+  if(d.look){$('#q').value=d.look;return find(d.look)}
+  if(d.hx){const h=s.hl.find(h=>h.id===d.hx);if((h.en||h.zh)&&!confirm('The notes on this highlight will be deleted too. Remove it?'))return;s.hl=s.hl.filter(h=>h.id!==d.hx);changed();return render()}
+  if(d.ax){s.added=s.added.filter(a=>a.cid!==d.ax);changed();return render()}
+  if(d.addc){s.added??=[];if(!s.added.some(a=>a.cid===d.addc))s.added.push({cid:d.addc,label:d.l});changed();render();return look(d.addc)}
+  if(d.cat)return mark(d.cat);
+  if(d.k&&getSelection().isCollapsed)jump(d.k)});
+function jump(k){const r=[...document.querySelectorAll('[data-r]')].find(x=>x.dataset.r===k);if(!r)return;r.scrollIntoView({block:'center',behavior:'smooth'});r.classList.add('flash');setTimeout(()=>r.classList.remove('flash'),1200)}
+document.addEventListener('mouseover',ev=>{const r=ev.target.closest('.row')?.dataset.r;document.querySelectorAll('.txt .flash').forEach(x=>x.classList.remove('flash'));if(!r)return;
+  const e=E(),x=[...e.tags,...e.cands].find(x=>x.key===r)?.spans||(st(cur).hl||[]).filter(h=>'hl:'+h.id===r).map(h=>[h.s,h.e]);
+  document.querySelectorAll('.txt span').forEach(sp=>{const a=+sp.dataset.s,b=a+sp.textContent.length;if(x.some(([p,q])=>a<q&&b>p))sp.classList.add('flash')})});
+document.addEventListener('change',ev=>{const d=ev.target.dataset;if(d.h){ev.target.checked?hide.delete(d.h):hide.add(d.h);render()}
+  if(d.hc){st(cur).hl.find(h=>h.id===d.hc).cat=ev.target.value;changed();render()}});
+document.addEventListener('input',ev=>{const {n:k,l}=ev.target.dataset;if(!k)return;const s=st(cur),v=ev.target.value;
+  if(['en','zh','zhNote'].includes(k))s[k]=v;else if(k.startsWith('hl:'))s.hl.find(h=>'hl:'+h.id===k)[l]=v;else{s.notes??={};(s.notes[k]??={})[l]=v}
+  changed()});
+
+/* ---------- colouring by hand ---------- */
+function closePop(){$('#pop').style.display='none';pend=null}
+document.addEventListener('mousedown',ev=>{if(!ev.target.closest('#pop'))closePop()});
+document.addEventListener('mouseup',()=>setTimeout(()=>{const g=getSelection(),tx=$('#txt');if(!g.rangeCount||g.isCollapsed||!tx)return;const r=g.getRangeAt(0);
+  if(!tx.contains(r.startContainer)&&!tx.contains(r.endContainer))return;
+  const at=(n,o,end)=>{if(!tx.contains(n))return end?E().text.length:0;const p=document.createRange();p.setStart(tx,0);p.setEnd(n,o);return p.toString().length};
+  let a=at(r.startContainer,r.startOffset),b=at(r.endContainer,r.endOffset,true);const x=E().text;while(a<b&&/\s/.test(x[a]))a++;while(b>a&&/\s/.test(x[b-1]))b--;if(a>=b)return;
+  pend=[a,b];const q=r.getBoundingClientRect(),p=$('#pop');p.innerHTML=(SITE?[]:Object.entries(CATS)).map(([k,l],i)=>`<button data-cat="${k}" class="${k}">${i+1} ${l}</button>`).join('')+(SITE?'':'<button data-cat="zh" class="zhb">7 Chinese only</button>')+(G?.categoryId?`<button data-quote="${esc(x.slice(a,b))}">Quote in a comment</button>`:'')+`<button data-look="${esc(x.slice(a,b))}">Look up in NALT</button>`;
+  p.style.display='flex';p.style.left=Math.max(8,Math.min(q.left,innerWidth-345))+'px';p.style.top=Math.min(q.bottom+8,innerHeight-130)+'px'}));
+function mark(cat){if(!pend)return;const [s,e]=pend,h={id:Date.now().toString(36),s,e,cat,en:'',zh:''};(st(cur).hl??=[]).push(h);getSelection().removeAllRanges();closePop();changed();redraw('hl:'+h.id)}
+document.addEventListener('keydown',ev=>{if(ev.isComposing||ev.metaKey||ev.ctrlKey||ev.altKey)return;if(ev.key==='Escape')return closePop();
+  if(/TEXTAREA|INPUT|SELECT/.test(ev.target.tagName))return;
+  if(!SITE&&pend&&ev.key>='1'&&ev.key<=(zhOn()?'7':'6')){ev.preventDefault();return mark([...Object.keys(CATS),'zh'][ev.key-1])}
+  if(ev.key==='ArrowRight')step(1);if(ev.key==='ArrowLeft')step(-1)});
+
+/* ---------- NALT ---------- */
+const lk=c=>`<button class="lk" data-c="${c.cid}">${esc(c.label)}</button>`;
+let N;
+const nalt=()=>N??=fetch('nalt_index.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(x=>{for(const k in x)x[k].narrower=[];for(const k in x)for(const b of x[k].broader)x[b]?.narrower.push(k);return x}).catch(e=>{N=null;$('#nalt').innerHTML='<p class="meta">Could not load NALT. Try again.</p>';throw e});
+const brief=(x,c)=>({cid:c,label:x[c]?.pref??c});
+async function concept(id){const x=await nalt(),c=x[id],paths=[],l=a=>(a||[]).map(k=>brief(x,k));
+  const up=(k,p)=>{const bs=x[k].broader.filter(b=>x[b]&&!p.includes(b));if(!bs.length||p.length>20)return paths.push([...p].reverse().map(q=>brief(x,q)));for(const b of bs)if(paths.length<12)up(b,[...p,b])};up(id,[id]);
+  return {...c,label:c.pref,paths,broader:l(c.broader),narrower:l(c.narrower).sort((a,b)=>a.label.toLowerCase()<b.label.toLowerCase()?-1:1),related:l(c.related),hasProduct:l(c.hasProduct),productOf:l(c.productOf)}}
+async function search(q){const x=await nalt(),h=[];q=q.trim().toLowerCase();const w=new RegExp('\\b'+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));
+  for(const k in x){let best;for(const l of [x[k].pref,...x[k].alt,...x[k].hidden]){const t=l.toLowerCase();if(!t.includes(q))continue;const n=t===q?0:t.startsWith(q)?1:w.test(t)?2:3;if(!best||n<best[0])best=[n,l.length,l]}if(best)h.push([...best,k])}
+  return h.sort((a,b)=>a[0]-b[0]||a[1]-b[1]).slice(0,40).map(([,,l,k])=>({...brief(x,k),via:l===x[k].pref?'':l}))}
+async function look(id){naltId=id;if(innerWidth<=760)$('aside').scrollIntoView({behavior:'smooth'});if(!N)$('#nalt').innerHTML='<p class="meta">Loading NALT…</p>';const c=await concept(id);if(naltId!==id)return;const has=E().tags.some(t=>t.cid===id&&!t.removed)||(st(cur).added||[]).some(a=>a.cid===id);
+  const list=(t,l)=>l.length?`<h4>${t} (${l.length})</h4><div class="many">${l.slice(0,60).map(lk).join('')}${l.length>60?`<span class="meta">${l.length-60} more</span>`:''}</div>`:'';
+  $('#nalt').innerHTML=`<h3>${esc(c.label)}</h3><div class="meta">${id}, ${esc(c.type||'')}</div><p>${c.def?esc(c.def):'<span class="meta">No definition in nalt_index.json.</span>'}</p><p><a href="https://lod.nal.usda.gov/nalt/${id}" target="_blank" rel="noopener">Definition and scope on the NALT website ↗</a></p>${c.alt.length?`<div class="meta"><b>Alt labels:</b> ${esc(c.alt.join(', '))}</div>`:''}${c.hidden?.length?`<div class="meta"><b>Hidden labels:</b> ${esc(c.hidden.join(', '))}</div>`:''}
+  <p>${has?'<span class="meta">Already a tag of this entry</span>':`<button data-addc="${id}" data-l="${esc(c.label)}">Add to this entry</button>`}</p>
+  <h4>Broader terms</h4>${c.broader.length?c.paths.map(p=>`<p class="path">${p.map((x,i)=>i===p.length-1?`<b>${esc(x.label)}</b>`:lk(x)).join(' › ')}</p>`).join(''):'<span class="meta">None, this is a top concept</span>'}
+  ${list('Narrower terms',c.narrower)||'<h4>Narrower terms</h4><span class="meta">None</span>'}${list('Related terms',c.related)}${list('Products of this organism',c.hasProduct||[])}${list('Comes from this organism',c.productOf||[])}`;$('aside').scrollTop=0}
+async function find(q){naltId='q'+q;const r=await search(q);if(naltId!=='q'+q)return;
+  $('#nalt').innerHTML=r.length?`<h4>Results${r.length===40?' (first 40)':''}</h4><div class="many">${r.map(c=>`<span>${lk(c)}${c.via?` <span class="meta">= ${esc(c.via)}</span>`:''}</span>`).join('')}</div>`:'<p class="meta">Nothing found. Try the singular, the plural or a shorter word.</p>'}
+const zhOn=()=>$('#zhOn').checked,setZh=()=>{document.body.classList.toggle('nozh',!zhOn());localStorage.zh=zhOn()?'1':'0'};
+$('#zhOn').checked=SITE?localStorage.zh==='1':localStorage.zh!=='0';setZh();$('#zhOn').addEventListener('change',setZh);
+let qt;$('#q').addEventListener('input',e=>{clearTimeout(qt);const v=e.target.value.trim();qt=setTimeout(()=>v?find(v):empty(),250)});
+const empty=()=>{naltId=null;$('#nalt').innerHTML='<p class="meta">Click the name of any concept to see its definition, broader terms and narrower terms here.</p>'};
+
+async function doExport(p){$('#exp').classList.remove('open');if(!await saved())return alert('Some changes are not saved yet, so nothing was exported.');
+  const r=await(await fetch('/api/export',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({private:p})})).json();
+  alert(r.error||`Exported ${r.count} entries as Word and CSV, in my-reviews/exports:\n${r.name}`)}
+(async()=>{try{const r=await(await fetch(SITE?'site.json':'/api/all')).json();D=r.data;S=r.state;Z=r.drafts||{};G=r.comments||null}catch{return status('Could not load the entries. Double-click start.command again.')}
+  empty();status();document.body.classList.toggle('site',SITE);$('#pub').hidden=SITE||!G;if(SITE)$('#save').textContent='Updated '+(D.published||'');
+  $('#cmnote').textContent=G?.categoryId?'':'Comments will appear here once they are set up.';if(G?.categoryId){$('#allcm').hidden=false;$('#allcm').href=`https://github.com/${G.repo}/discussions`}
+  const h=location.hash.slice(1)||(new URLSearchParams(location.search).has('giscus')?sessionStorage.entry:'');if(D.entries.some(e=>e.id===h))return go(h);
+  start()})();
+</script></body></html>
