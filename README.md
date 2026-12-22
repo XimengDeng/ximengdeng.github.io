@@ -10,6 +10,11 @@ https://ximengdeng.github.io/cv
 https://ximengdeng.github.io/dc-eats-the-world-cup
 
 
+## barc accomplishment statements NALT concepts matching review
+
+https://ximengdeng.github.io/barc-review
+
+
 ## INST630
 
 https://ximengdeng.github.io/INST630/week1/tutorial_1.html
